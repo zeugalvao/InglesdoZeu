@@ -929,6 +929,53 @@ button,.node,.nav,.lvltab,.chip,.act,.big,.grade{-webkit-user-select:none;user-s
 .splash img{width:112px;height:112px;border-radius:26px;animation:nodepulse 1.2s ease-in-out infinite}
 .splash--off{opacity:0;pointer-events:none}
 
+/* ajuda para montar frases */
+.act--help{border-color:#FFC800 !important;background:#FFF8E1 !important;color:#8A6200 !important}
+.gp{flex:1 1 100%;border:2px dashed #FFC800;background:#FFFBEA;border-radius:16px;padding:12px 14px;margin:10px 0 4px}
+.gp__k{margin:0 0 8px;font-size:13px;color:#8A6200;font-weight:800}
+.gp__s{margin:0 0 10px;font-size:20px;font-weight:800;line-height:1.7}
+.gp__b{display:inline-block;min-width:44px;border-bottom:3px solid #CFCFCF;color:transparent;line-height:1.1}
+.gp__b--cur{border-bottom-color:var(--signal);animation:gpblink 1.2s ease-in-out infinite}
+@keyframes gpblink{50%{border-bottom-color:#9fd3f5}}
+.gp__w--f{color:var(--green-d)}
+.gp__chips,.bld__chips{display:flex;flex-wrap:wrap;gap:8px}
+.gchip{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;padding:8px 12px;font-weight:800;font-size:16px}
+.gchip:disabled{opacity:.25;cursor:default}
+.gchip--no{animation:gpshake .35s;border-color:var(--alert)}
+@keyframes gpshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.gp__ok{margin:0;color:var(--green-d);font-weight:800}
+.bld__g{margin:14px 0 6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft)}
+.bchip{display:flex;flex-direction:column;align-items:flex-start;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;padding:6px 10px;text-align:left}
+.bchip b{font-size:15px}.bchip small{font-size:11px;color:var(--ink-soft);font-weight:700}
+.bld .frame[aria-pressed="true"]{border-color:var(--signal);background:#EAF6FE}
+.bld__out{position:sticky;top:-20px;z-index:2;background:#F1F9FF;border:2px solid #84D8FF;border-radius:16px;padding:12px 14px;margin:12px 0 0}
+.bld__out p{margin:0;font-size:19px;font-weight:800}
+.bld__ph{color:var(--ink-soft);font-weight:700;font-size:15px}
+.bld__foot{position:sticky;bottom:-20px;background:#fff;padding:12px 0 4px;margin-top:12px}
+.big:disabled{opacity:.45;cursor:default}
+/* conversação */
+.cvcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:2px solid #C9A7F5;border-bottom-width:4px;background:#F7F0FF;border-radius:16px;padding:12px 14px;margin:14px 0 0}
+.cvcard--lock{opacity:.6}
+.cvcard__ic{font-size:28px}.cvcard__b{flex:1;display:flex;flex-direction:column}.cvcard__b small{color:var(--ink-soft);font-weight:700}
+.cvcard__tag{background:var(--purple);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.cvtease{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;border:2px solid #C9A7F5;background:linear-gradient(135deg,#F7F0FF,#EAF6FE);border-radius:16px;padding:12px 14px;margin:14px 0 0}
+.cvtease>span:first-child{font-size:30px}.cvtease>span:nth-child(2){flex:1 1 200px;display:flex;flex-direction:column}
+.cvtease small{color:var(--ink-soft);font-weight:700}.cvtease__a{display:flex;gap:8px;flex-wrap:wrap}
+.cv__audio{display:flex;gap:14px;align-items:center;margin:4px 0 16px}
+.cv__play{width:86px;height:86px;border-radius:24px;background:var(--signal);color:#fff;font-size:40px;border-bottom:5px solid var(--signal-d);flex:0 0 auto}
+.cv__q{font-weight:800;font-size:17px;margin:14px 0 8px}
+.cv__n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--purple);color:#fff;font-size:14px;margin-right:6px}
+.cv__in{width:100%;font-size:18px}
+.cv__res{border-radius:14px;padding:10px 12px;margin:10px 0 0;font-weight:700}
+.cv__res--ok{background:var(--green-l);color:#235c1a}.cv__res--no{background:#FFE9E9;color:#8a2323}
+.cv__res small{opacity:.8}
+.pw{border:2px solid #C9A7F5;background:#FBF7FF;border-radius:20px;padding:18px;margin:18px 0 0;text-align:left}
+.pw__hero{font-size:56px;text-align:center}
+.pw__t{margin:0 0 10px;font-size:21px;font-weight:900;color:var(--purple-d)}
+.pw__l{list-style:none;padding:0;margin:0 0 12px}.pw__l li{padding:4px 0;font-weight:700}
+.pw__p{font-size:15px;margin:0 0 10px}.pw__p b{font-size:22px;color:var(--purple-d)}
+.pw__s{margin:0 0 14px;padding-left:20px}.pw__s li{padding:3px 0}
+.pw__ok{color:var(--green-d);font-weight:800}
 </style>
 
 <nav class="nav" id="nav" aria-label="Navegação">
@@ -6203,6 +6250,433 @@ HELP.reembolso={tip:'Cada dia com a prova do dia aprovada devolve um pedaço da 
 const _payHTMLDia=payHTML;
 payHTML=function(){ return _payHTMLDia().replace(/<small>Provas<\/small>/g,'<small>Dias aprovados</small>')
   .replace(/proporcional a (\d+) provas aprovadas · (R\$ [\d,]+) por prova/, 'proporcional a $1 dias com prova do dia aprovada · $2 por dia'); };
+
+
+/* ==================================================================
+   AJUDA PARA MONTAR FRASES (sem precisar do Google Tradutor)
+   ================================================================== */
+const BANK={
+  base:{
+    'Quem':[['I','eu'],['we','nós'],['my family','minha família'],['my boss','meu chefe'],['my team','meu time'],['people','as pessoas'],['my friend','meu amigo'],['my wife','minha esposa'],['my kids','meus filhos']],
+    'Ações':[['work','trabalhar'],['study','estudar'],['need','precisar'],['want to','querer'],['like','gostar'],['go to','ir para'],['have','ter'],['make','fazer'],['help','ajudar'],['talk to','falar com'],['buy','comprar'],['call','ligar'],['watch','assistir'],['live','morar'],['learn','aprender'],['wake up','acordar']],
+    'Coisas':[['English','inglês'],['a job','um emprego'],['my job','meu trabalho'],['money','dinheiro'],['clients','clientes'],['emails','e-mails'],['a meeting','uma reunião'],['my house','minha casa'],['food','comida'],['coffee','café'],['a movie','um filme'],['the city','a cidade']],
+    'Quando / onde':[['every day','todo dia'],['today','hoje'],['yesterday','ontem'],['tomorrow','amanhã'],['at home','em casa'],['at work','no trabalho'],['in the morning','de manhã'],['at night','à noite'],['on weekends','nos fins de semana'],['now','agora']],
+    'Ligar ideias':[['and','e'],['but','mas'],['because','porque'],['so','então'],['then','depois'],['also','também'],['very','muito'],['a lot','bastante']]
+  },
+  passado:[['worked','trabalhei'],['went','fui'],['had','tive'],['made','fiz'],['saw','vi'],['talked to','falei com'],['decided to','decidi'],['learned','aprendi'],['solved','resolvi'],['was','foi / estava']],
+  mais:[['I think that','eu acho que'],['in my opinion','na minha opinião'],['the problem is','o problema é'],['however','porém'],['although','embora'],['first','primeiro'],['after that','depois disso'],['in the end','no fim'],['for example','por exemplo']],
+  viagem:[['the hotel','o hotel'],['the airport','o aeroporto'],['a ticket','uma passagem'],['the bill','a conta'],['a room','um quarto'],['the bus','o ônibus'],['the street','a rua'],['how much','quanto custa']],
+  negocios:[['a report','um relatório'],['the deadline','o prazo'],['a client','um cliente'],['the project','o projeto'],['sales','vendas'],['the company','a empresa'],['a call','uma ligação']],
+  fluencia:[['a friend','um amigo'],['music','música'],['a book','um livro'],['the weekend','o fim de semana'],['my hobby','meu hobby'],['a trip','uma viagem']]
+};
+function bankFor(){
+  const L=lvlIdx(trackLvl(curLvl())), g=Object.assign({}, BANK.base);
+  const t=typeof curTrack==='function'?curTrack():'negocios';
+  g['Do seu objetivo']=BANK[t]||[];
+  if(L>=1) g['Passado']=BANK.passado;
+  if(L>=2) g['Para ir além']=BANK.mais;
+  return g;
+}
+const GAP_KEEP=new Set(['i','a','an','the','to','is','am','are','my','in','on','at','of','and','it','you','we','for','with','me','be']);
+function bare(w){ return String(w).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9']/g,''); }
+state.gaps={};
+function gapPool(){ const L=trackLvl(curLvl()); try{ return convPool(L).map(x=>x.en); }catch(e){ return []; } }
+function gapMake(key, target){
+  const ws=String(target).split(/\s+/).filter(Boolean);
+  let idx=ws.map((w,i)=>i).filter(i=>bare(ws[i]) && !GAP_KEEP.has(bare(ws[i])));
+  if(idx.length===ws.length && ws.length>2) idx=idx.slice(1);
+  if(idx.length<2) idx=ws.map((w,i)=>i).filter(i=>bare(ws[i])).slice(-Math.min(2,ws.length));
+  while(idx.length>5) idx.splice(Math.floor(idx.length/2),1);
+  const used=new Set(ws.map(bare));
+  const dis=shuffle([...new Set(gapPool().join(' ').split(/\s+/).map(bare))].filter(w=>w.length>=3 && !used.has(w))).slice(0,2);
+  const chips=shuffle([...idx.map(i=>ws[i].replace(/[.,!?;:]+$/,'')), ...dis]).map(w=>({w, used:false}));
+  state.gaps[key]={ target, ws, blanks:new Set(idx), fill:{}, next:idx[0], chips, wrong:0, done:false };
+}
+function gapHTML(key){
+  const G=state.gaps[key]; if(!G) return '';
+  const sent=G.ws.map((w,i)=>G.blanks.has(i)&&!G.fill[i] ? `<span class="gp__b ${i===G.next?'gp__b--cur':''}">${'_'.repeat(Math.max(3,bare(w).length))}</span>`
+    : `<span class="gp__w ${G.fill[i]?'gp__w--f':''}">${esc(w)}</span>`).join(' ');
+  return `<div class="gp" id="gp-${esc(key)}">
+    <p class="gp__k">💡 Complete a frase tocando nas palavras, na ordem</p>
+    <p class="gp__s">${sent}</p>
+    ${G.done ? `<p class="gp__ok">✓ Montou! ${G.wrong?`(${G.wrong} tentativa${G.wrong>1?'s':''} errada${G.wrong>1?'s':''})`:'Sem errar!'} Agora ouça e fale em voz alta. <button class="mini" data-sayraw="${esc(G.target)}">▶ Ouvir</button></p>`
+      : `<div class="gp__chips">${G.chips.map((c,i)=>`<button class="gchip" data-gapchip="${esc(key)}" data-ci="${i}" ${c.used?'disabled':''}>${esc(c.w)}</button>`).join('')}</div>`}
+  </div>`;
+}
+function gapBtn(key, target, label){
+  if(state.gaps[key]) return gapHTML(key);
+  return `<button class="act act--help" data-gapopen="${esc(key)}" data-target="${esc(target)}">💡 ${label||'Me ajuda com palavras'}</button>`;
+}
+const GAP_DONE={};
+document.addEventListener('click', e=>{
+  const o=e.target.closest('[data-gapopen]');
+  if(o){ gapMake(o.dataset.gapopen, o.dataset.target); o.outerHTML=gapHTML(o.dataset.gapopen); return; }
+  const c=e.target.closest('[data-gapchip]'); if(!c) return;
+  const key=c.dataset.gapchip, G=state.gaps[key]; if(!G || G.done) return;
+  const ch=G.chips[+c.dataset.ci]; if(!ch || ch.used) return;
+  if(bare(ch.w)===bare(G.ws[G.next])){
+    ch.used=true; G.fill[G.next]=true;
+    const rest=[...G.blanks].filter(i=>!G.fill[i]).sort((a,b)=>a-b);
+    G.next=rest[0];
+    if(!rest.length){ G.done=true; say(G.target,0.95,null); const pre=key.split(':')[0]; if(GAP_DONE[pre]) GAP_DONE[pre](key,G); }
+    const el=document.getElementById('gp-'+key); if(el && (!G.done || !GAP_DONE[key.split(':')[0]])) el.outerHTML=gapHTML(key);
+  } else {
+    G.wrong++; c.classList.remove('gchip--no'); void c.offsetWidth; c.classList.add('gchip--no');
+  }
+});
+
+/* Fábrica: dica antes de mostrar a resposta */
+const _fabHTMLGap=fabHTML;
+fabHTML=function(ctx, pid){
+  let h=_fabHTMLGap(ctx, pid); const F=state.fab, pat=PATTERNS.find(p=>p.id===pid);
+  if(F && pat && F.i<F.order.length && !F.shown){
+    const s=pat.slots[F.order[F.i]], en=fill(pat.en, s.en);
+    h=h.replace('<button class="act act--main" data-fabshow="1">Mostrar inglês</button>', gapBtn('fab:'+pid+':'+F.i+':'+F.order[F.i], en)+'<button class="act" data-fabshow="1">Mostrar inglês</button>');
+  }
+  return h.replace(/(<p class="msg" id="fab-msg"><\/p>)/, `$1<button class="act act--help" data-bopen="fab" data-pid="${esc(pid)}" style="margin-top:8px">🧩 Travou? Monte a sua com peças</button>`);
+};
+/* Microdesafios: dica por frase */
+const _microHTMLGap=microHTML;
+microHTML=function(){
+  let h=_microHTMLGap();
+  microQs().forEach((q,i)=>{ const S=MICRO_S[q.q]; if(!S) return; const done=microDone(q), cur=S[done]; if(!cur) return;
+    h=h.replace(`<button class="act" data-msshow="${i}">Mostrar em inglês</button>`, gapBtn('mq:'+i+':'+done+':'+normT(q.q).slice(0,20), cur[0])+`<button class="act" data-msshow="${i}">Mostrar em inglês</button>`); });
+  return h;
+};
+/* Narração, diário e resumo: montador livre */
+const _narraHTMLB=narraHTML;
+narraHTML=function(){ return _narraHTMLB().replace('<div class="acts acts--bare" style="margin-top:14px">', `<div class="acts acts--bare" style="margin-top:14px"><button class="act act--help" data-bopen="narra">🧩 Travou? Monte a frase com peças</button>`); };
+const _diarioHTMLB=diarioHTML;
+diarioHTML=function(){ return _diarioHTMLB().replace('<div class="acts acts--bare" style="margin-top:8px">', `<div class="acts acts--bare" style="margin-top:8px"><button class="act act--help" data-bopen="diario">🧩 Travou? Monte a frase com peças</button>`); };
+const _recontoHTMLB=recontoHTML;
+recontoHTML=function(){ return _recontoHTMLB().replace('<p class="sc__l" id="rec-n">', `<button class="act act--help" data-bopen="reconto" style="margin:8px 0 4px">🧩 Travou? Monte a frase com peças</button><p class="sc__l" id="rec-n">`); };
+
+let BLD=null;
+function openBuilder(kind, pid){
+  const L=trackLvl(curLvl()); let frames=[], ideias=null;
+  if(kind==='fab'){ const p=PATTERNS.find(x=>x.id===pid); frames=[p.en]; ideias=p.slots.map(s=>[s.en,s.pt]); }
+  else if(kind==='narra') frames=pickDay(NARRA[L]).f;
+  else if(kind==='reconto') frames=RECONTO_FRAMES;
+  else frames=[...new Set(NARRA[L].flatMap(n=>n.f))].slice(0,6);
+  BLD={ kind, frames, ideias, parts:[], frame:null, minhas:[] };
+  if(frames.length===1){ BLD.frame=frames[0]; }
+  const d=document.createElement('div'); d.className='zesheet'; d.id='bsheet';
+  d.innerHTML='<div class="zesheet__box bld" role="dialog" aria-modal="true" aria-label="Montar frase"></div>';
+  document.body.appendChild(d); paintBuilder();
+}
+function bldText(){
+  const B=BLD, parts=B.parts.join(' ');
+  if(!B.frame) return parts;
+  const n=(B.frame.match(/___/g)||[]).length; if(!n) return (B.frame+' '+parts).trim();
+  const segs=B.frame.split('___'); let out=segs[0];
+  for(let i=1;i<segs.length;i++){ out+= (i===1 ? (parts||'___') : '___') + segs[i]; }
+  return out.replace(/\s+/g,' ').trim();
+}
+function paintBuilder(){
+  const box=document.querySelector('#bsheet .bld'); if(!box || !BLD) return;
+  const B=BLD, G=bankFor(), txt=bldText(), pronta=txt && !txt.includes('___') && B.parts.length;
+  const grp=(t,arr)=>`<p class="bld__g">${esc(t)}</p><div class="bld__chips">${arr.map(([en,pt])=>`<button class="bchip" data-bpart="${esc(en)}"><b>${esc(en)}</b><small>${esc(pt)}</small></button>`).join('')}</div>`;
+  box.innerHTML=`<h3 class="tsheet__t">🧩 Monte a sua frase</h3>
+    <p class="tsheet__d">Escolha um começo e toque nas peças. Cada peça mostra o significado em português.</p>
+    ${B.frames.length>1?`<p class="bld__g">1. Comece com um modelo</p><div class="bld__chips">${B.frames.map(f=>`<button class="frame" data-bframe="${esc(f)}" aria-pressed="${B.frame===f}">${esc(f)}</button>`).join('')}</div>`:''}
+    <div class="bld__out"><p>${txt?esc(txt).replace(/___/g,'<span class="gp__b gp__b--cur">___</span>'):'<span class="bld__ph">Sua frase aparece aqui</span>'}</p>
+      <div class="acts acts--bare" style="margin:8px 0 0">
+        <button class="mini" data-bundo="1" ${B.parts.length?'':'disabled'}>⌫ Apagar peça</button>
+        <button class="mini" data-sayraw="${esc(txt.replace(/___/g,'something'))}" ${txt?'':'disabled'}>▶ Ouvir</button></div></div>
+    ${B.ideias?grp('Ideias desta estrutura', B.ideias):''}
+    ${B.minhas.length?grp('Suas palavras', B.minhas):''}
+    ${Object.entries(G).map(([t,a])=>grp(t,a)).join('')}
+    <p class="bld__g">Faltou uma palavra? Escreva em português</p>
+    <div class="compose__row"><input class="field" id="bld-pt" placeholder="ex.: “prazo de entrega”" autocomplete="off"><button class="btn" data-bfind="1">Procurar</button></div>
+    <p class="msg" id="bld-msg"></p>
+    <div class="bld__foot">
+      ${B.kind==='fab'||B.kind==='reconto'?`<button class="big" data-buse="1" ${pronta?'':'disabled'}>Usar esta frase</button>`
+        :`<button class="big" data-bsave="1" ${pronta?'':'disabled'}>Salvar na revisão e falar</button>`}
+      <button class="act" data-bclose="1" style="margin-top:10px;width:100%;justify-content:center">Fechar</button></div>`;
+}
+function closeBuilder(){ document.querySelectorAll('#bsheet').forEach(x=>x.remove()); BLD=null; }
+document.addEventListener('click', async e=>{
+  const o=e.target.closest('[data-bopen]'); if(o){ openBuilder(o.dataset.bopen, o.dataset.pid); return; }
+  if(!BLD) return;
+  const t=e.target.closest('#bsheet [data-bpart],#bsheet [data-bframe],#bsheet [data-bundo],#bsheet [data-bfind],#bsheet [data-buse],#bsheet [data-bsave],#bsheet [data-bclose]');
+  if(!t){ if(e.target.id==='bsheet') closeBuilder(); return; }
+  const d=t.dataset;
+  if(d.bpart){ BLD.parts.push(d.bpart); say(d.bpart,0.9,null); paintBuilder(); return; }
+  if(d.bframe){ BLD.frame=d.bframe; paintBuilder(); return; }
+  if(d.bundo){ BLD.parts.pop(); paintBuilder(); return; }
+  if(d.bclose){ closeBuilder(); return; }
+  if(d.bfind){
+    const inp=document.getElementById('bld-pt'), msg=document.getElementById('bld-msg'), src=(inp.value||'').trim(); if(!src) return;
+    msg.textContent='procurando…';
+    let en=null; const hits=search(src); if(hits.length && hits[0].sc>=130) en=hits[0].en;
+    if(!en){ try{ en=(await translateOnline(src)).en; }catch(err){} }
+    if(!en){ msg.textContent='Não achei agora. Tente com outra palavra.'; return; }
+    en=en.replace(/[.!?]+$/,''); if(en.length<=40 && /^[A-Z]/.test(en) && !/^I\b/.test(en)) en=en[0].toLowerCase()+en.slice(1);
+    BLD.minhas.unshift([en, src]); paintBuilder(); say(en,0.9,null); return; }
+  const txt=bldText().replace(/\s+([.,!?])/g,'$1'), final=/[.!?]$/.test(txt)?txt:txt+'.';
+  const frase=final[0].toUpperCase()+final.slice(1);
+  if(d.buse){
+    if(BLD.kind==='fab'){ const i=document.getElementById('fab-own'); if(i){ i.value=frase; i.focus(); } }
+    else { const ta=document.getElementById('rec-txt'); if(ta){ ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+frase; ta.dispatchEvent(new Event('input',{bubbles:true})); } }
+    closeBuilder(); say(frase,0.95,null); toast('Frase pronta. Agora fale em voz alta!'); return; }
+  if(d.bsave){ keep(frase, '', coreOf(frase), 'montei com peças'); save(); if(typeof renderStats==='function') renderStats();
+    closeBuilder(); say(frase,0.95,null); toast('Salva na revisão. Agora fale em voz alta!'); return; }
+});
+
+/* ==================================================================
+   MÓDULO ADICIONAL: CONVERSAÇÃO POR ÁUDIO (R$ 9,90, liberado pelo professor)
+   ================================================================== */
+cloud.mod=null;
+async function carregarMod(){
+  if(!cloud.sb || !cloud.user) return;
+  const r=await cloud.sb.rpc('meus_modulos');
+  cloud.mod = r.error ? { erro:String(r.error.message||'') } : r.data;
+}
+const _carregarMesConv=carregarMes;
+carregarMes=async function(){ await _carregarMesConv(); await carregarMod(); render(); };
+function convAtiva(){ return !!(cloud.mod && cloud.mod.conversa_ativa); }
+function convPreco(){ return brl((cloud.mod && cloud.mod.valor_conversa) || 9.9); }
+function convDias(){ return (cloud.mod && cloud.mod.dias_conversa) || 30; }
+function dataBR(d){ if(!d) return ''; const [y,m,dd]=String(d).slice(0,10).split('-'); return dd+'/'+m; }
+function convStageOk(L){ return lvlIdx(L)<=lvlIdx(trackLvl(curLvl())); }
+function convPool(L){
+  const T=TRACKS[curTrack()], out=[];
+  T.pats.map(id=>PATTERNS.find(p=>p.id===id)).filter(p=>p && p.lvl===L).forEach(p=>{
+    const pr=(state.fabDone[p.id]||0)>0;
+    p.slots.forEach(s=>out.push({ en:fill(p.en,s.en), pt:fill(p.pt,s.pt), pr })); });
+  T.kits.map(id=>KITS.find(k=>k.id===id)).filter(k=>k && k.lvl===L).forEach(k=>{
+    const pr=!!KD()[k.id] || kitProg(k)>0;
+    k.steps.forEach(st=>st.lines.forEach(l=>out.push({ en:l.en, pt:l.pt, pr }))); });
+  return out.filter(x=>x.en && x.pt && x.en.split(/\s+/).length<=12);
+}
+function convPick(L, n){
+  const H=state.game.convHist||{}, pool=convPool(L);
+  const sc=x=>(H[x.en]||0)*2 + (x.pr?0:1) + Math.random();
+  return pool.sort((a,b)=>sc(a)-sc(b)).slice(0,n).map(x=>({en:x.en, pt:x.pt}));
+}
+function convOpen(L){
+  stopEsc && stopEsc(); if(typeof stopListen==='function') stopListen();
+  const volta=state.mode;
+  if(!convStageOk(L)){ toast(`A conversação ${L} libera quando você chegar nessa etapa.`); return; }
+  state.game.convTrial=state.game.convTrial||{};
+  if(convAtiva()) state.conv={ L, volta, items:convPick(L,8), i:0, step:'pt', r:[] };
+  else if(!state.game.convTrial[L]) state.conv={ L, volta, items:convPick(L,1), i:0, step:'pt', r:[], trial:true };
+  else state.conv={ L, volta, paywall:true };
+  if(state.conv.items && !state.conv.items.length){ state.conv=null; toast('Ainda não há frases nesta etapa.'); return; }
+  state.conv.auto=true; state.mode='tri'; setModeBtn('tri'); scMem.cvsc=''; render(); window.scrollTo({top:0});
+}
+function convClose(){
+  const C=state.conv; if(!C) return; if('speechSynthesis' in window) speechSynthesis.cancel(); if(typeof stopListen==='function') stopListen();
+  state.conv=null; state.mode=C.volta||'tri'; setModeBtn(state.mode); render(); window.scrollTo({top:0});
+}
+const CV_STOP=new Set('a o as os um uma uns umas de do da dos das em no na nos nas num numa por para pra pro com e ou que se eu voce ele ela eles elas me te lhe meu minha meus minhas seu sua seus suas e ser estar esta foi vai ao aos as mais muito tambem isso esse essa este'.split(' '));
+function ptNorm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean); }
+function ptScore(exp, got){
+  const E=ptNorm(exp).filter(w=>!CV_STOP.has(w)), G=ptNorm(got);
+  if(!E.length) return G.length?1:0;
+  return E.filter(e=>G.some(g=>g===e || (e.length>=4 && g.length>=4 && e.slice(0,4)===g.slice(0,4)))).length/E.length;
+}
+const CONTR={"i'm":"i am","you're":"you are","it's":"it is","don't":"do not","can't":"can not","cannot":"can not","i'll":"i will","i've":"i have","i'd":"i would","that's":"that is","there's":"there is","we're":"we are","they're":"they are","isn't":"is not","doesn't":"does not","didn't":"did not","won't":"will not","let's":"let us","what's":"what is","he's":"he is","she's":"she is","wasn't":"was not","aren't":"are not","we'll":"we will","you'll":"you will","couldn't":"could not","wouldn't":"would not","we've":"we have","haven't":"have not"};
+function enToks(s){ return toks(s).flatMap(w=>(CONTR[w]||w).split(' ')); }
+function levJ(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let p=[...Array(n+1).keys()];
+  for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
+function enCheck(target, typed){
+  const T=enToks(target), pool=enToks(typed);
+  const marks=T.map(w=>{ const i=pool.findIndex(p=>p===w || (w.length>4 && levJ(p,w)<=1)); if(i>=0){ pool.splice(i,1); return {w,ok:true}; } return {w,ok:false}; });
+  const score=T.length ? marks.filter(m=>m.ok).length/T.length : 0;
+  return { marks, score, ok: score>=0.85 && pool.length<=2 };
+}
+function convHTML(){
+  const C=state.conv;
+  const shell=o=>lessonShell(Object.assign({ close:'data-convx="1"', prog:0, right:'', kick:'🎧 Conversação '+C.L, title:'Ouça, entenda e escreva', foot:'' }, o));
+  if(C.paywall) return shell({ title:'Conversação por áudio', body:convPayHTML(true) });
+  const n=C.items.length;
+  if(C.i>=n) return convResHTML(shell);
+  const it=C.items[C.i], R=C.r[C.i]||(C.r[C.i]={});
+  if(C.auto){ C.auto=false; setTimeout(()=>{ R.plays=(R.plays||0)+1; say(it.en,0.92,null); paintConvPlays(); }, 350); }
+  const audio=`<div class="cv__audio">
+      <button class="cv__play" data-convplay="1" aria-label="Ouvir a frase">🔊</button>
+      <div><button class="act" data-convplay="1">▶ Ouvir de novo</button> <button class="act" data-convslow="1">🐢 Devagar</button>
+      <p class="sc__l" id="cv-plays" style="margin:6px 0 0">Ouviu ${R.plays||0}×</p></div></div>`;
+  const ptBox = R.pt ? `<div class="cv__res ${R.pt.ok?'cv__res--ok':'cv__res--no'}"><small>Você entendeu:</small> “${esc(R.pt.txt||'—')}”<br>
+      <b>${R.pt.ok?'✓ Entendeu!':'A frase quer dizer:'}</b> ${esc(it.pt)}
+      ${!R.pt.ok && R.pt.txt?'<button class="mini" data-convptok="1" style="margin-left:6px">Eu entendi, só escrevi diferente</button>':''}</div>` : '';
+  let body, foot;
+  if(C.step==='pt'){
+    body=`${audio}<p class="cv__q"><span class="cv__n">1</span> O que você entendeu? Escreva <b>em português</b>.</p>
+      <textarea class="field cv__in" id="cv-pt" rows="2" placeholder="Ex.: eu quero..." autocomplete="off">${esc(C.ptTxt||'')}</textarea>
+      <button class="act" data-convnone="1" style="margin-top:8px">Não entendi nada</button>`;
+    foot=`<button class="big" data-convpt="1">Conferir</button>`;
+  } else if(C.step==='en'){
+    const E=R.en;
+    body=`${audio}${ptBox}<p class="cv__q"><span class="cv__n">2</span> Agora escreva <b>em inglês</b> exatamente o que você ouviu.</p>
+      <textarea class="field cv__in" id="cv-en" rows="2" lang="en" placeholder="Escreva em inglês" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(C.enTxt||'')}</textarea>
+      ${E?`<div class="cv__res ${E.ok?'cv__res--ok':'cv__res--no'}"><b>${E.ok?'✓ Escreveu certo!':'Confira as palavras:'}</b>
+          <p style="margin:6px 0 0">${E.marks.map(m=>`<span class="sc__w sc__w--${m.ok?'ok':'no'}">${esc(m.w)}</span>`).join('')}</p>
+          <p style="margin:6px 0 0">Certo: <b>${esc(it.en)}</b></p></div>`
+        : `<div class="acts acts--bare" style="margin-top:8px">${gapBtn('cv:'+C.L+':'+C.i, it.en, 'Me dá umas palavras')}</div>`}`;
+    foot = E ? `<button class="big" data-convfala="1">${SRec?'Continuar: falar a frase':'Próxima frase'}</button>${E.ok?'':'<button class="act" data-convretry="1" style="margin-top:10px;width:100%;justify-content:center">Tentar escrever de novo</button>'}`
+      : `<button class="big" data-conven="1">Conferir</button>`;
+  } else {
+    body=`${audio}<p class="cv__q"><span class="cv__n">3</span> Fale a frase em voz alta, como numa conversa.</p>
+      <p class="drill__q">${markedHTML(it.en)}</p><p class="q__pt">${esc(it.pt)}</p>
+      <div class="acts acts--bare" style="margin-top:10px"><button class="act act--main" data-listen="cvsc" data-target="${esc(it.en)}" data-pass="0.75" data-cum="1">🎤 Falar a frase</button></div>${listenOut('cvsc')}`;
+    foot=`<button class="big ${R.fala?'':'big--ghost'}" data-convnext="1">${R.fala?'Próxima frase':'Pular e ir para a próxima'}</button>`;
+  }
+  return shell({ prog:(C.i+(C.step==='pt'?0:C.step==='en'?0.34:0.67))/n, right:`${C.i+1}/${n}`,
+    title: C.trial ? 'Experimente grátis: 1 frase' : 'Ouça, entenda e escreva', body, foot });
+}
+function paintConvPlays(){ const C=state.conv; const el=document.getElementById('cv-plays'); if(el && C && C.r[C.i]) el.textContent=`Ouviu ${C.r[C.i].plays||0}×`; }
+function convResHTML(shell){
+  const C=state.conv, n=C.items.length, pt=C.r.filter(r=>r.pt&&r.pt.ok).length, en=C.r.filter(r=>r.en&&r.en.ok).length, fa=C.r.filter(r=>r.fala).length;
+  if(!C.fechado){ C.fechado=true; const H=state.game.convHist=state.game.convHist||{};
+    C.items.forEach((it,i)=>{ const r=C.r[i]||{}; const ok=r.en&&r.en.ok&&!r.ajuda; H[it.en]=(H[it.en]||0)+(ok?1:0); if(!ok) keep(it.en, it.pt, coreOf(it.en), 'conversação'); });
+    if(C.trial){ state.game.convTrial[C.L]=true; } else { const d=dayRec(); d.conv=(d.conv||0)+1; }
+    gain(pt*2+en*3+fa*2+(C.trial?0:10),'conversação'); save(); }
+  const lista=C.items.map((it,i)=>{ const r=C.r[i]||{}; return `<div class="pc ${r.en&&r.en.ok?'pc--ok':'pc--no'}"><span class="pc__ic">${r.en&&r.en.ok?'✓':'✗'}</span><span class="pc__b">
+      <small>${r.pt&&r.pt.ok?'entendeu':'não entendeu'} · ${r.en&&r.en.ok?(r.ajuda?'escreveu com ajuda':'escreveu'):'errou a escrita'}${r.fala?' · falou':''}</small><b>${esc(it.en)}</b><span>${esc(it.pt)}</span></span>
+      <button class="mini" data-sayraw="${esc(it.en)}">▶</button></div>`; }).join('');
+  return shell({ prog:1, right:'✓', title: C.trial?'Você fez a sua primeira conversa!':'Conversa concluída!', body:`
+    <div class="donecard"><div class="donecard__ic">🎧</div>
+      <div class="donecard__stats">
+        <span class="ds ds--g"><small>Entendeu</small><b>${pt}/${n}</b></span>
+        <span class="ds ds--b"><small>Escreveu</small><b>${en}/${n}</b></span>
+        <span class="ds ds--y"><small>Falou</small><b>${fa}/${n}</b></span></div>
+      ${n-en?`<p class="prova__msg">As frases que você errou foram para a sua revisão.</p>`:''}</div>
+    <p class="block__l" style="margin-top:18px">Frases</p>${lista}
+    ${C.trial?convPayHTML(false):''}`,
+    foot: C.trial ? '' : `<button class="big" data-convagain="1">Mais 8 frases</button><button class="act" data-convx="1" style="margin-top:10px;width:100%;justify-content:center">Voltar</button>` });
+}
+function convPayHTML(grande){
+  const M=cloud.mod||{}, pix=M.pix_professor, pediu=state.game.convPedido && state.game.convPedido>Date.now()-3*86400000;
+  if(!cloud.user) return `<div class="pw"><p>Entre na sua conta para liberar a Conversação.</p></div>`;
+  return `<div class="pw">
+    ${grande?`<div class="pw__hero">🎧</div>`:''}
+    <h3 class="pw__t">Libere a Conversação por áudio</h3>
+    <ul class="pw__l">
+      <li>🔊 A voz fala frases fáceis da sua etapa</li>
+      <li>✍️ Você escreve em português o que entendeu</li>
+      <li>⌨️ Depois escreve em inglês o que ouviu</li>
+      <li>🎤 E fala a frase em voz alta</li>
+      <li>🔓 Uma conversação nova libera a cada etapa</li></ul>
+    <p class="pw__p"><b>${convPreco()}</b> por ${convDias()} dias · pago à parte, não entra no reembolso</p>
+    <ol class="pw__s">
+      <li>Pague por Pix para o professor${pix?`: <b>${esc(pix)}</b> <button class="mini" data-copy="${esc(pix)}">copiar</button>`:'.'}</li>
+      <li>Toque em <b>Já paguei</b> para avisar o professor.</li>
+      <li>Quando ele confirmar, o módulo abre aqui sozinho.</li></ol>
+    ${pediu?`<p class="pw__ok">✓ Aviso enviado. Assim que o professor confirmar o Pix, a Conversação abre.</p><button class="act" data-convcheck="1" style="width:100%;justify-content:center">Já liberou? Conferir agora</button>`
+      :`<button class="big" data-convpedir="1">Já paguei, avisar o professor</button>`}
+  </div>`;
+}
+function convCard(L){
+  if(!cloud.user || !state.track) return '';
+  const ok=convStageOk(L), at=convAtiva(), trial=(state.game.convTrial||{})[L];
+  const sub = !ok ? `libera quando você chegar no ${L}` : at ? `ativa até ${dataBR(cloud.mod.conversa_ate)} · frases da etapa ${L}` : trial ? `ouça, entenda e escreva · ${convPreco()}` : 'experimente grátis 1 frase';
+  return `<button class="cvcard ${ok?'':'cvcard--lock'}" data-convopen="${L}">
+    <span class="cvcard__ic">${ok?'🎧':'🔒'}</span><span class="cvcard__b"><b>Conversação ${L}</b><small>${sub}</small></span>
+    <span class="cvcard__tag">${at?'Ativa':'💎 '+convPreco()}</span></button>`;
+}
+/* Trilha: rota e cartão da etapa */
+const _triHTMLConv=triHTML;
+triHTML=function(){
+  if(state.conv) return convHTML();
+  const h=_triHTMLConv(); if(state.prova || state.triKit || (state.triOpen && state.triPat)) return h;
+  const L=state.triLvl || trackLvl(curLvl());
+  return h.replace('<div class="path">', convCard(L)+'<div class="path">');
+};
+const _helpIdConv=helpId;
+helpId=function(){ if(state.mode==='tri' && state.conv) return 'conv'; return _helpIdConv(); };
+HELP.conv={tip:'Ouça, entenda, escreva e fale.', steps:['Toque em 🔊 para ouvir. Pode ouvir quantas vezes quiser, e também devagar 🐢.','Escreva em português o que entendeu.','Escreva em inglês o que ouviu. Travou? Toque em 💡 para receber as palavras.','Fale a frase em voz alta. As que você errar vão para a revisão.']};
+/* Hoje: vitrine de vez em quando */
+const _hojeHTMLConv=hojeHTML;
+hojeHTML=function(){
+  const h=_hojeHTMLConv(); if(state.open || !cloud.user || !state.track || !cloud.mod || cloud.mod.erro) return h;
+  const L=trackLvl(curLvl()), r=dayRec();
+  let card='';
+  if(convAtiva()) card=`<div class="cvtease cvtease--on"><span>🎧</span><span><b>Conversação ${L}</b><small>${r.conv?`✓ ${r.conv} rodada${r.conv>1?'s':''} hoje · `:''}8 frases para ouvir, entender e escrever</small></span><button class="act act--main" data-convopen="${L}">${r.conv?'De novo':'Praticar'}</button></div>`;
+  else if(!r.convNao && (dayNum()%3===0 || missionsToday().filter(m=>!m.weekend).every(m=>r.done[m.id])))
+    card=`<div class="cvtease"><span>🎧</span><span><b>Novo: Conversação por áudio</b><small>A voz fala, você entende e escreve. Treina o ouvido de verdade.</small></span>
+      <div class="cvtease__a"><button class="act act--main" data-convopen="${L}">${(state.game.convTrial||{})[L]?'Ver como liberar':'Experimentar grátis'}</button><button class="act" data-convnao="1">Agora não</button></div></div>`;
+  return h.replace('<div class="unitbar">', card+'<div class="unitbar">');
+};
+document.addEventListener('input', e=>{ const C=state.conv; if(!C) return;
+  if(e.target.id==='cv-pt') C.ptTxt=e.target.value; if(e.target.id==='cv-en') C.enTxt=e.target.value; });
+GAP_DONE.cv=(key,G)=>{ const C=state.conv; if(!C) return; C.enTxt=G.target; const R=C.r[C.i]; R.ajuda=true; R.en=enCheck(C.items[C.i].en, G.target); render(); };
+const _passAppConv=window.onSpeakPassApp;
+window.onSpeakPassApp=function(key, score, target){
+  if(_passAppConv) _passAppConv(key, score, target);
+  const C=state.conv; if(key!=='cvsc' || !C || score<0.75 || C.step!=='fala') return;
+  C.r[C.i].fala=true;
+  const out=document.getElementById('sc-cvsc'); if(out) out.insertAdjacentHTML('beforeend','<p class="sc__go">✓ Falou! Indo para a próxima…</p>');
+  const at=C.i; setTimeout(()=>{ if(state.conv===C && C.i===at && C.step==='fala') convNext(); }, 1300);
+};
+function convNext(){ const C=state.conv; C.i++; C.step='pt'; C.ptTxt=''; C.enTxt=''; C.auto=true; scMem.cvsc=''; render(); window.scrollTo({top:0}); }
+document.addEventListener('click', async e=>{
+  const t=e.target.closest('[data-convopen],[data-convx],[data-convplay],[data-convslow],[data-convpt],[data-convnone],[data-convptok],[data-conven],[data-convretry],[data-convfala],[data-convnext],[data-convagain],[data-convpedir],[data-convcheck],[data-convnao]');
+  if(!t) return; const d=t.dataset, C=state.conv;
+  if(d.convopen){ convOpen(d.convopen); return; }
+  if(d.convnao){ dayRec().convNao=true; save(); render(); return; }
+  if(d.convpedir){
+    t.disabled=true;
+    let ok=false; try{ const r=await cloud.sb.from('eventos').insert({ aluno_id:cloud.user.id, tipo:'pedido', detalhe:`Pagou ${convPreco()}: pediu a liberação da Conversação` }); ok=!r.error; }catch(err){}
+    if(!ok) cloudEvent('pedido', `Pagou ${convPreco()}: pediu a liberação da Conversação`, 0);
+    state.game.convPedido=Date.now(); save(); toast('Aviso enviado ao professor'); render(); return; }
+  if(d.convcheck){ await carregarMod(); if(convAtiva()){ toast('Conversação liberada!'); if(C){ const L=C.L; state.conv=null; convOpen(L); } else render(); } else toast('Ainda não foi liberada. O professor precisa confirmar o Pix.'); return; }
+  if(!C) return;
+  if(d.convx){ convClose(); return; }
+  const it=C.items&&C.items[C.i], R=C.r&&C.r[C.i];
+  if(d.convplay){ R.plays=(R.plays||0)+1; say(it.en,0.92,null); paintConvPlays(); return; }
+  if(d.convslow){ R.plays=(R.plays||0)+1; say(it.en,0.6,null); paintConvPlays(); return; }
+  if(d.convpt || d.convnone){
+    const txt=d.convnone ? '' : (C.ptTxt||'').trim();
+    if(d.convpt && !txt){ toast('Escreva o que entendeu, ou toque em “Não entendi nada”.'); return; }
+    R.pt={ txt, ok: !!txt && ptScore(it.pt, txt)>=0.5 }; C.step='en'; render(); return; }
+  if(d.convptok){ R.pt.ok=true; render(); return; }
+  if(d.conven){ const txt=(C.enTxt||'').trim(); if(!txt){ toast('Escreva em inglês o que ouviu. Travou? Use 💡.'); return; }
+    R.en=enCheck(it.en, txt); if(R.en.ok) say(it.en,0.95,null); render(); return; }
+  if(d.convretry){ R.en=null; R.tent=(R.tent||0)+1; C.enTxt=''; delete state.gaps['cv:'+C.L+':'+C.i]; render(); return; }
+  if(d.convfala){ if(!SRec){ convNext(); return; } C.step='fala'; scMem.cvsc=''; render(); return; }
+  if(d.convnext){ if(typeof stopListen==='function') stopListen(); convNext(); return; }
+  if(d.convagain){ const L=C.L; state.conv=null; convOpen(L); return; }
+});
+
+/* painel do professor: quem tem a Conversação */
+cloud.convProf=null;
+async function carregarConvProf(){ const r=await cloud.sb.rpc('resumo_conversa'); cloud.convProf = r.error ? { err:String(r.error.message||'') } : r.data; render(); }
+const _payHTMLConv=payHTML;
+payHTML=function(){
+  const h=_payHTMLConv(), P=cloud.pay; if(!P || !P.data) return h;
+  const V=cloud.convProf; if(!V){ setTimeout(carregarConvProf,0); return h; }
+  if(V.err) return h+`<section class="hist"><h2 class="hist__t">🎧 Módulo Conversação</h2><p class="msg" style="color:var(--alert-d)">${esc(V.err)}</p><p class="hist__d">Rodou o script novo (conversação) no Supabase?</p></section>`;
+  const byId=Object.fromEntries((V.alunos||[]).map(a=>[a.aluno_id,a])), hoje=isoLocal(new Date());
+  const rows=(P.data.alunos||[]).map(a=>{ const c=byId[a.aluno_id]||{}, ativo=c.ate && c.ate>=hoje, pediu=c.pediu && (!c.ate || c.pediu.slice(0,10)>=String(c.ate).slice(0,10) || !ativo);
+    return `<div class="payrow"><div class="payrow__h"><b>${esc(a.nome||a.email)}</b><small>${esc(a.email)}</small></div>
+      <div class="payrow__g">
+        <span><small>Conversação</small>${ativo?`<b class="ok">✓ ativa até ${dataBR(c.ate)}</b>`:'<b class="no">sem o módulo</b>'}</span>
+        ${pediu&&!ativo?`<span><small>Pedido</small><b>🔔 pagou e pediu em ${new Date(c.pediu).toLocaleDateString('pt-BR')}</b></span>`:''}
+        <span><button class="mini" data-convlib="${a.aluno_id}">${ativo?`+ ${V.dias_conversa} dias (Pix recebido)`:`Liberar ${V.dias_conversa} dias (Pix recebido)`}</button>
+          ${ativo?`<button class="mini" data-convcan="${a.aluno_id}">cancelar</button>`:''}</span></div></div>`; }).join('');
+  return h+`<section class="hist pay">
+    <h2 class="hist__t">🎧 Módulo Conversação</h2>
+    <p class="hist__d">${brl(V.valor_conversa)} por ${V.dias_conversa} dias, pago à parte (não entra no reembolso). Recebido neste mês: <b>${brl(V.recebido_mes)}</b>.</p>
+    <div class="compose__row" style="margin:8px 0">
+      <input class="field" id="cv-val" value="${V.valor_conversa}" inputmode="decimal" aria-label="Preço da Conversação" style="max-width:110px">
+      <input class="field" id="cv-dias" value="${V.dias_conversa}" inputmode="numeric" aria-label="Dias de acesso" style="max-width:90px">
+      <input class="field" id="cv-pix" value="${esc(V.pix_professor||'')}" placeholder="sua chave Pix (o aluno vê para pagar)">
+      <button class="btn" data-convcfg="1">Salvar</button></div>
+    <p class="msg" id="cv-cfgmsg"></p>
+    <div class="paylist">${rows}</div></section>`;
+};
+document.addEventListener('click', async e=>{
+  const t=e.target.closest('[data-convlib],[data-convcan],[data-convcfg]'); if(!t) return; const d=t.dataset;
+  if(d.convlib){ if(!confirm('Confirma que recebeu o Pix da Conversação deste aluno?')) return;
+    const r=await cloud.sb.rpc('liberar_conversa',{ p_aluno:d.convlib, p_liberar:true }); toast(r.error?traduzErro(r.error):'Conversação liberada'); carregarConvProf(); return; }
+  if(d.convcan){ if(!confirm('Cancelar a Conversação deste aluno?')) return;
+    const r=await cloud.sb.rpc('liberar_conversa',{ p_aluno:d.convcan, p_liberar:false }); toast(r.error?traduzErro(r.error):'Cancelada'); carregarConvProf(); return; }
+  if(d.convcfg){ const v=parseFloat(String(document.getElementById('cv-val').value).replace(',','.')), di=parseInt(document.getElementById('cv-dias').value,10), px=document.getElementById('cv-pix').value;
+    const r=await cloud.sb.rpc('salvar_conversa_config',{ p_valor:v, p_dias:di, p_pix:px });
+    const m=document.getElementById('cv-cfgmsg'); if(m) m.textContent = r.error ? traduzErro(r.error) : '✓ Salvo.'; if(!r.error) carregarConvProf(); return; }
+});
 
 /* ---------------- início ---------------- */
 (async()=>{
