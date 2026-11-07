@@ -976,6 +976,35 @@ button,.node,.nav,.lvltab,.chip,.act,.big,.grade{-webkit-user-select:none;user-s
 .pw__p{font-size:15px;margin:0 0 10px}.pw__p b{font-size:22px;color:var(--purple-d)}
 .pw__s{margin:0 0 14px;padding-left:20px}.pw__s li{padding:3px 0}
 .pw__ok{color:var(--green-d);font-weight:800}
+/* frase cantada */
+.lvtabs{display:flex;gap:8px;margin:14px 0}
+.lvtab{flex:1;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;padding:8px;font-weight:800}
+.lvtab[aria-pressed="true"]{border-color:#FF86D0;background:#FFF0F9;color:#B0287A}
+.msong{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:#fff;padding:12px 14px;margin:0 0 10px}
+.msong:disabled{opacity:.5}
+.msong--ok{border-color:var(--green);background:var(--green-l)}
+.msong__ic{font-size:24px;width:30px;text-align:center}
+.msong__b{display:flex;flex-direction:column;flex:1}.msong__b b{font-size:17px}.msong__b small{color:var(--ink-soft);font-weight:700}
+.msong__b i{font-size:12px;color:#B0287A;font-weight:700;font-style:normal;margin-top:2px}
+.mcard{border:2px solid #FF86D0;background:linear-gradient(135deg,#FFF0F9,#F7F0FF);border-radius:20px;padding:16px;margin:4px 0 12px}
+.mcard__by{margin:0 0 6px;font-size:13px;font-weight:800;color:#B0287A}
+.mcard__en{margin:0;font-size:26px;font-weight:900;line-height:1.25}
+.mcard__pt{margin:6px 0 0;font-weight:700;color:var(--ink-soft)}
+.mcard__som{margin:10px 0 0;font-size:18px;font-weight:800;color:var(--purple-d)}
+.mcard__som small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
+.mcard__ex{margin:8px 0 0;font-size:18px;font-weight:800}
+.mtip{background:#FFF8E1;border-radius:14px;padding:10px 12px;font-weight:700;color:#6b4d00;margin:0 0 14px}
+.mstep{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px}
+.mstep>div{flex:1;min-width:0}.mstep b{display:block;font-size:16px}.mstep small{display:block;color:var(--ink-soft);font-weight:700;margin-top:2px}
+.mstep--ok{border-color:var(--green);background:#F3FCEB}
+.mstep--ok .cv__n{background:var(--green)}
+.mhoje{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:2px solid #FF86D0;border-bottom-width:4px;background:linear-gradient(135deg,#FFF0F9,#FFFDF5);border-radius:16px;padding:12px 14px;margin:14px 0 0}
+.mhoje--ok{border-color:var(--green);background:var(--green-l)}
+.mhoje__ic{font-size:28px}.mhoje__b{flex:1;display:flex;flex-direction:column;min-width:0}
+.mhoje__b small{color:#B0287A;font-weight:800}.mhoje__b b{font-size:17px}.mhoje__b i{font-style:normal;color:var(--ink-soft);font-weight:700;font-size:13px}
+.mhoje__a{font-size:12px;font-weight:800;color:var(--ink-soft);white-space:nowrap}
+.mcard2{border-color:#FF86D0;background:#FFF0F9}.mtag{background:#B0287A}
+a.act{text-decoration:none}
 </style>
 
 <nav class="nav" id="nav" aria-label="Navegação">
@@ -6676,6 +6705,162 @@ document.addEventListener('click', async e=>{
   if(d.convcfg){ const v=parseFloat(String(document.getElementById('cv-val').value).replace(',','.')), di=parseInt(document.getElementById('cv-dias').value,10), px=document.getElementById('cv-pix').value;
     const r=await cloud.sb.rpc('salvar_conversa_config',{ p_valor:v, p_dias:di, p_pix:px });
     const m=document.getElementById('cv-cfgmsg'); if(m) m.textContent = r.error ? traduzErro(r.error) : '✓ Salvo.'; if(!r.error) carregarConvProf(); return; }
+});
+
+
+/* ==================================================================
+   FRASE CANTADA: frases do dia a dia que são títulos de músicas famosas
+   (só o título + link para a música oficial; exemplos escritos para o curso)
+   ================================================================== */
+const SONGS=[
+ /* A2: frases simples */
+ {id:'calledsay',lvl:'A2',art:'Stevie Wonder',song:'I Just Called to Say I Love You',en:'I just called to say I love you',pt:'Eu só liguei pra dizer que te amo',som:'ai djâst cóld tu sêi ai lóv iu',dica:'Em “called”, o -ed não vira “ed”: soa só como um “d” no fim, “cóld”.',ex:['I just called to say I\'m running late.','Só liguei pra dizer que vou me atrasar.']},
+ {id:'wantneed',lvl:'A2',art:'Elvis Presley',song:'I Want You, I Need You, I Love You',en:'I want you, I need you, I love you',pt:'Eu te quero, preciso de você, te amo',som:'ai uón-tchu, ai níd-iu, ai lóv-iu',dica:'“want you” se junta numa coisa só: “uón-tchu”. O “t” com o “y” vira “tch”.',ex:['I need you here at nine.','Preciso de você aqui às nove.']},
+ {id:'worryhappy',lvl:'A2',art:'Bobby McFerrin',song:'Don\'t Worry, Be Happy',en:'Don\'t worry, be happy',pt:'Não se preocupe, seja feliz',som:'dôunt uâri, bi répi',dica:'O “h” de “happy” soa como o “r” de “rato”: “répi”. O “t” de “don\'t” quase some.',ex:['Don\'t worry, I can do it.','Não se preocupe, eu consigo fazer.']},
+ {id:'standby',lvl:'A2',art:'Ben E. King',song:'Stand by Me',en:'Stand by me',pt:'Fique do meu lado',som:'sténd bai mi',dica:'“stand” tem um “é” bem aberto, e começa direto no “s”, sem “is”: não é “istand”.',ex:['My family always stands by me.','Minha família sempre fica do meu lado.']},
+ {id:'callmaybe',lvl:'A2',art:'Carly Rae Jepsen',song:'Call Me Maybe',en:'Call me maybe',pt:'Me liga, talvez',som:'cól mi mêibi',dica:'“call” tem um “ó” longo e o “l” do fim é bem leve, quase um “u”.',ex:['Call me when you get home.','Me liga quando chegar em casa.']},
+ {id:'letitbe',lvl:'A2',art:'The Beatles',song:'Let It Be',en:'Let it be',pt:'Deixa estar',som:'lé-tit bi',dica:'As palavras se emendam: “let it” vira “lé-tit”. No inglês americano esse “t” vira um “r” rápido: “lé-rit”.',ex:['Let it go, it\'s not important.','Deixa pra lá, não é importante.']},
+ {id:'wonderful',lvl:'A2',art:'Louis Armstrong',song:'What a Wonderful World',en:'What a wonderful world',pt:'Que mundo maravilhoso',som:'uó-tâ uândârful uôrld',dica:'“world” é difícil: diga “uôr” e termine com um “ld” bem leve. “What a” se junta: “uó-tâ”.',ex:['What a beautiful day!','Que dia lindo!']},
+ {id:'counton',lvl:'A2',art:'Bruno Mars',song:'Count on Me',en:'Count on me',pt:'Conte comigo',som:'cáun-tón mi',dica:'O “t” de “count” passa para a palavra seguinte: “cáun-tón”.',ex:['You can count on me tomorrow.','Você pode contar comigo amanhã.']},
+ {id:'alwayslove',lvl:'A2',art:'Whitney Houston',song:'I Will Always Love You',en:'I will always love you',pt:'Eu sempre vou te amar',som:'ai uíl ól-ueiz lóv iu',dica:'“always” = “ól-ueiz”, com força no “ól”. No dia a dia “I will” vira “I\'ll” (áiol).',ex:['I will always remember this day.','Eu sempre vou lembrar deste dia.']},
+ {id:'leavealone',lvl:'A2',art:'Michael Jackson',song:'Leave Me Alone',en:'Leave me alone',pt:'Me deixa em paz',som:'lív mi alôun',dica:'“leave” tem um “i” longo (líív). Com “i” curto vira “live” (viver). Cuidado!',ex:['Please leave me alone, I\'m working.','Por favor, me deixa em paz, estou trabalhando.']},
+ {id:'becruel',lvl:'A2',art:'Elvis Presley',song:'Don\'t Be Cruel',en:'Don\'t be cruel',pt:'Não seja cruel',som:'dôun bi crúol',dica:'“don\'t be”: o “t” praticamente some antes do “b”. Ninguém fala “dônti”.',ex:['Don\'t be late tomorrow.','Não se atrase amanhã.']},
+ {id:'allyouneed',lvl:'A2',art:'The Beatles',song:'All You Need Is Love',en:'All you need is love',pt:'Tudo que você precisa é amor',som:'ól iu ní-diz lóv',dica:'“need is” se emenda: “ní-diz”. “love” rima com “of”, não com “move”.',ex:['All you need is a good plan.','Tudo que você precisa é um bom plano.']},
+ /* B1: pedidos, sentimentos, voltar */
+ {id:'cantfalling',lvl:'B1',art:'Elvis Presley',song:'Can\'t Help Falling in Love',en:'Can\'t help falling in love',pt:'Não consigo evitar me apaixonar',som:'kén rélp fólin in lóv',dica:'“can\'t help + -ing” = não consigo evitar. O “-ing” no fim soa quase como “in”.',ex:['I can\'t help laughing at this video.','Não consigo parar de rir deste vídeo.']},
+ {id:'nownever',lvl:'B1',art:'Elvis Presley',song:'It\'s Now or Never',en:'It\'s now or never',pt:'É agora ou nunca',som:'its náu or név-âr',dica:'“now” é “náu”, nunca “nôu”. “never” tem força no “né”.',ex:['It\'s now or never: send the email.','É agora ou nunca: manda o e-mail.']},
+ {id:'onmymind',lvl:'B1',art:'Elvis Presley',song:'Always on My Mind',en:'Always on my mind',pt:'Sempre no meu pensamento',som:'ól-ueiz ón mai máind',dica:'“mind” é “máind”, com o “d” bem leve no fim.',ex:['This project is always on my mind.','Este projeto está sempre na minha cabeça.']},
+ {id:'lonesome',lvl:'B1',art:'Elvis Presley',song:'Are You Lonesome Tonight?',en:'Are you lonesome tonight?',pt:'Você está se sentindo sozinha esta noite?',som:'ar-iu lôun-sâm tu-náit',dica:'Em pergunta com “are you”, a voz sobe no final. “tonight” tem força no “náit”.',ex:['Are you free tonight?','Você está livre hoje à noite?']},
+ {id:'workitout',lvl:'B1',art:'The Beatles',song:'We Can Work It Out',en:'We can work it out',pt:'A gente consegue resolver',som:'uí kân uôr-ki-táut',dica:'“work it out” vira uma palavra só: “uôr-ki-táut”. O “can” fica fraco: “kân”.',ex:['Don\'t worry, we can work it out together.','Não se preocupe, a gente resolve isso junto.']},
+ {id:'wantback',lvl:'B1',art:'The Jackson 5',song:'I Want You Back',en:'I want you back',pt:'Eu quero você de volta',som:'ai uón-tchu béc',dica:'De novo “want you” = “uón-tchu”. “back” tem “é” aberto e termina seco no “k”.',ex:['I want my money back.','Quero meu dinheiro de volta.']},
+ {id:'comeback',lvl:'B1',art:'Player',song:'Baby Come Back',en:'Baby, come back',pt:'Amor, volta',som:'bêibi, câm béc',dica:'“come” soa “câm”, bem curto. Não é “cóme”.',ex:['Come back tomorrow, please.','Volte amanhã, por favor.']},
+ {id:'pleasedontgo',lvl:'B1',art:'KC and the Sunshine Band',song:'Please Don\'t Go',en:'Please don\'t go',pt:'Por favor, não vá',som:'plíz dôun gôu',dica:'“please” termina com som de “z”: “plíz”. “go” é “gôu”.',ex:['Please don\'t go yet, the meeting isn\'t over.','Por favor, não vá ainda, a reunião não acabou.']},
+ {id:'survive',lvl:'B1',art:'Gloria Gaynor',song:'I Will Survive',en:'I will survive',pt:'Eu vou sobreviver',som:'ai uíl sâr-váiv',dica:'O “v” do fim é vibrado (dente de cima no lábio de baixo). Não vira “f”.',ex:['It\'s hard, but I will survive this week.','Está difícil, mas vou sobreviver a esta semana.']},
+ {id:'dontstop',lvl:'B1',art:'Queen',song:'Don\'t Stop Me Now',en:'Don\'t stop me now',pt:'Não me pare agora',som:'dôun stóp mi náu',dica:'“stop” começa direto no “s”: não é “istóp”.',ex:['Don\'t stop me now, I\'m almost done.','Não me interrompa agora, já estou quase acabando.']},
+ {id:'forgetme',lvl:'B1',art:'Simple Minds',song:'Don\'t You (Forget About Me)',en:'Don\'t you forget about me',pt:'Não se esqueça de mim',som:'dôun-tchu fâr-gué-tâ-báut mi',dica:'“forget about” se emenda: “fâr-gué-tâ-báut”. “Don\'t you” vira “dôun-tchu”.',ex:['Don\'t forget about the meeting.','Não esqueça da reunião.']},
+ {id:'howdeep',lvl:'B1',art:'Bee Gees',song:'How Deep Is Your Love',en:'How deep is your love',pt:'Quão profundo é o seu amor',som:'ráu dí-piz iór lóv',dica:'“how” começa com o “h” que soa “r”: “ráu”. “deep is” se emenda: “dí-piz”.',ex:['How long is your trip?','Quanto tempo dura a sua viagem?']},
+ /* B2: desculpas, recomeço, frases mais longas */
+ {id:'forgive',lvl:'B2',art:'Bryan Adams',song:'Please Forgive Me',en:'Please forgive me',pt:'Por favor, me perdoa',som:'plíz fâr-guív mi',dica:'A força está no “guív”. O “v” é vibrado.',ex:['Please forgive me, I didn\'t mean it.','Por favor, me perdoa, não foi por mal.']},
+ {id:'staytogether',lvl:'B2',art:'Al Green',song:'Let\'s Stay Together',en:'Let\'s stay together',pt:'Vamos ficar juntos',som:'léts stêi tu-guéðâr',dica:'O “th” de “together”: ponta da língua entre os dentes, vibrando. Não é “d” nem “f”.',ex:['Let\'s stay focused until lunch.','Vamos manter o foco até o almoço.']},
+ {id:'breakheart',lvl:'B2',art:'Elton John & Kiki Dee',song:'Don\'t Go Breaking My Heart',en:'Don\'t go breaking my heart',pt:'Não vá partir meu coração',som:'dôun gôu brêikin mai rárt',dica:'“heart” começa com o “h” que soa “r”: “rárt”. “don\'t go + -ing” = não vá fazer isso.',ex:['Don\'t go telling everyone about it.','Não vá contar isso pra todo mundo.']},
+ {id:'wontletgo',lvl:'B2',art:'James Arthur',song:'Say You Won\'t Let Go',en:'Say you won\'t let go',pt:'Diga que não vai me soltar',som:'sêi iu uôunt lét gôu',dica:'“won\'t” (uôunt, não vai) é diferente de “want” (uónt, quero). Treine os dois!',ex:['Say you won\'t tell anyone.','Diga que não vai contar pra ninguém.']},
+ {id:'mylife',lvl:'B2',art:'Bon Jovi',song:'It\'s My Life',en:'It\'s my life',pt:'É a minha vida',som:'its mai láif',dica:'“life” termina com “f” (láif). O plural “lives” troca para “v”.',ex:['It\'s my decision, it\'s my life.','É minha decisão, é a minha vida.']},
+ {id:'giveyouup',lvl:'B2',art:'Rick Astley',song:'Never Gonna Give You Up',en:'Never gonna give you up',pt:'Nunca vou desistir de você',som:'név-âr gâ-na guí-viu âp',dica:'“gonna” = “going to” falado rápido. “give you up” se emenda: “guí-viu âp”.',ex:['I\'m never gonna give up on my English.','Nunca vou desistir do meu inglês.']},
+ {id:'stayorgo',lvl:'B2',art:'The Clash',song:'Should I Stay or Should I Go',en:'Should I stay or should I go',pt:'Devo ficar ou devo ir?',som:'xú-dai stêi or xú-dai gôu',dica:'“should I” se emenda: “xú-dai”. O “l” de “should” não se pronuncia.',ex:['Should I call him or should I wait?','Devo ligar pra ele ou devo esperar?']},
+ {id:'stoploving',lvl:'B2',art:'Michael Jackson',song:'I Just Can\'t Stop Loving You',en:'I just can\'t stop loving you',pt:'Eu simplesmente não consigo parar de te amar',som:'ai djâs kén stóp lâvin iu',dica:'“stop + -ing” = parar de fazer. “just can\'t”: os “t” quase somem.',ex:['I just can\'t stop thinking about it.','Simplesmente não consigo parar de pensar nisso.']},
+ {id:'flymoon',lvl:'B2',art:'Frank Sinatra',song:'Fly Me to the Moon',en:'Fly me to the moon',pt:'Me leve até a lua',som:'flai mi tu ðâ mún',dica:'“the” com “th” (língua entre os dentes). “moon” tem “u” longo: “múún”.',ex:['Take me to the airport, please.','Me leve ao aeroporto, por favor.']},
+ {id:'someonelike',lvl:'B2',art:'Adele',song:'Someone Like You',en:'Someone like you',pt:'Alguém como você',som:'sâm-uân láik iu',dica:'“someone” = “sâm-uân”, com força no começo. “like” termina seco no “k”.',ex:['I need someone like you on my team.','Preciso de alguém como você no meu time.']},
+ {id:'everybreath',lvl:'B2',art:'The Police',song:'Every Breath You Take',en:'Every breath you take',pt:'Cada vez que você respira',som:'évri bréθ iu têik',dica:'“breath” (bréθ, a respiração) termina com “th” sem vibrar. “breathe” (bríð, respirar) é outro som.',ex:['Take a deep breath and start again.','Respire fundo e comece de novo.']},
+ {id:'seeagain',lvl:'B2',art:'Wiz Khalifa ft. Charlie Puth',song:'See You Again',en:'See you again',pt:'Te ver de novo',som:'sí iu â-guén',dica:'“again” = “â-guén”, com força no “guén”.',ex:['See you again next week!','Até a semana que vem!']}
+];
+const MUS_LV=['A2','B1','B2'];
+function musLvlOk(L){ return lvlIdx(L)<=Math.max(lvlIdx('A2'), lvlIdx(trackLvl(curLvl()))); }
+function musFeitas(){ return state.game.mus||(state.game.mus={}); }
+function musDoDia(){
+  const ok=SONGS.filter(s=>musLvlOk(s.lvl)), F=musFeitas(), hoje=today();
+  const ja=ok.find(s=>F[s.id]===hoje); if(ja) return ja;
+  const nao=ok.filter(s=>!F[s.id]); const base=nao.length?nao:ok;
+  return base[dayNum()%base.length];
+}
+function ytUrl(s){ return 'https://www.youtube.com/results?search_query='+encodeURIComponent(s.art+' '+s.song+' official'); }
+function letraUrl(s){ return 'https://www.google.com/search?q='+encodeURIComponent('letras.mus.br '+s.art+' '+s.song+' tradução'); }
+function musOpen(o){ stopEsc && stopEsc(); if(typeof stopListen==='function') stopListen();
+  state.mus=Object.assign({ volta: state.mus ? state.mus.volta : state.mode }, o); state.mode='tri'; setModeBtn('tri');
+  scMem.mus=''; scMem.musx=''; render(); window.scrollTo({top:0}); }
+function musClose(){ const M=state.mus; if('speechSynthesis' in window) speechSynthesis.cancel(); if(typeof stopListen==='function') stopListen();
+  state.mus=null; state.mode=(M&&M.volta)||'tri'; setModeBtn(state.mode); render(); window.scrollTo({top:0}); }
+
+function musHTML(){
+  const M=state.mus, F=musFeitas();
+  if(!M.id){
+    const L=M.L||trackLvl(curLvl());
+    const tabs=MUS_LV.map(l=>`<button class="lvtab" data-muslv="${l}" aria-pressed="${l===L}">${l}${musLvlOk(l)?'':' 🔒'}</button>`).join('');
+    const lista=SONGS.filter(s=>s.lvl===L).map(s=>{ const ok=musLvlOk(s.lvl);
+      return `<button class="msong ${F[s.id]?'msong--ok':''}" ${ok?`data-musid="${s.id}"`:'disabled'}>
+        <span class="msong__ic">${F[s.id]?'✓':ok?'🎵':'🔒'}</span>
+        <span class="msong__b"><b>${esc(s.en)}</b><small>${esc(s.pt)}</small><i>${esc(s.art)} · ${esc(s.song)}</i></span></button>`; }).join('');
+    const n=SONGS.filter(s=>s.lvl===L && F[s.id]).length, tot=SONGS.filter(s=>s.lvl===L).length;
+    return lessonShell({ close:'data-musx="1"', prog:n/tot, right:`${n}/${tot}`, kick:'🎵 Frase cantada', title:'Aprenda frases com músicas famosas',
+      body:`<p class="kit__brief">Cada frase é o nome de uma música que o mundo inteiro conhece. Aprenda a dizer, ouça o cantor falar na música e depois fale você.</p>
+        <div class="lvtabs">${tabs}</div>${musLvlOk(L)?'':`<p class="msg">As frases ${L} liberam quando você chegar nessa etapa.</p>`}${lista}`, foot:'' });
+  }
+  const s=SONGS.find(x=>x.id===M.id); const ouviu=M.ouviu, falou=M.falou;
+  const body=`
+    <div class="mcard">
+      <p class="mcard__by">🎤 ${esc(s.art)} · <i>${esc(s.song)}</i></p>
+      <p class="mcard__en">${markedHTML(s.en)}</p>
+      <p class="mcard__pt">${esc(s.pt)}</p>
+      <p class="mcard__som"><small>Como soa</small> ${esc(s.som)}</p>
+      <div class="acts acts--bare" style="margin-top:10px"><button class="act" data-sayraw="${esc(s.en)}">▶ Ouvir</button><button class="act" data-mussay="slow">🐢 Devagar</button></div>
+    </div>
+    <p class="mtip">💡 ${esc(s.dica)}</p>
+    <div class="mstep ${ouviu?'mstep--ok':''}"><span class="cv__n">1</span><div>
+      <b>Ouça na música</b><small>Abra a música e preste atenção quando o cantor diz essa frase. Ouça umas 3 vezes e repita junto, baixinho.</small>
+      <div class="acts acts--bare" style="margin-top:8px"><a class="act act--main" href="${ytUrl(s)}" target="_blank" rel="noopener" data-musyt="1">▶ Ouvir no YouTube</a>
+        <a class="act" href="${letraUrl(s)}" target="_blank" rel="noopener">📄 Letra e tradução</a>
+        ${ouviu?'':'<button class="act" data-musouvi="1">✓ Achei a frase na música</button>'}</div></div></div>
+    <div class="mstep ${falou?'mstep--ok':''}"><span class="cv__n">2</span><div>
+      <b>Agora fale você</b><small>Fale a frase inteira, emendando as palavras como o cantor.</small>
+      <div class="acts acts--bare" style="margin-top:8px"><button class="act act--main" data-listen="mus" data-target="${esc(s.en)}" data-pass="0.75" data-cum="1">🎤 Falar a frase</button></div>${listenOut('mus')}</div></div>
+    <div class="mstep"><span class="cv__n">3</span><div>
+      <b>Use no seu dia a dia</b><small>A mesma ideia numa frase comum:</small>
+      <p class="mcard__ex">${markedHTML(s.ex[0])} <button class="mini" data-sayraw="${esc(s.ex[0])}">▶</button></p><p class="q__pt">${esc(s.ex[1])}</p>
+      <div class="acts acts--bare" style="margin-top:6px"><button class="act" data-listen="musx" data-target="${esc(s.ex[0])}" data-pass="0.75" data-cum="1">🎤 Falar esta também</button></div>${listenOut('musx')}</div></div>`;
+  const pronta=falou || !SRec;
+  return lessonShell({ close:'data-musx="1"', prog:(ouviu?0.4:0.1)+(falou?0.6:0), right:'🎵', kick:'🎵 Frase cantada · '+s.lvl, title:s.en, body,
+    foot: F[s.id]===today() ? `<button class="big" data-muslist="1">Ver outras músicas</button>`
+      : `<button class="big" data-musfim="1" ${pronta?'':'disabled'}>${pronta?'Concluir e salvar na revisão':'Fale a frase para concluir'}</button>
+         ${pronta?'':'<button class="act" data-musfim="1" data-pular="1" style="margin-top:10px;width:100%;justify-content:center">Concluir sem falar</button>'}` });
+}
+function musCardHoje(){
+  if(!state.track) return '';
+  const s=musDoDia(); if(!s) return ''; const feito=musFeitas()[s.id]===today();
+  return `<button class="mhoje ${feito?'mhoje--ok':''}" data-musid="${s.id}" data-musvolta="hoje">
+    <span class="mhoje__ic">${feito?'✓':'🎵'}</span>
+    <span class="mhoje__b"><small>Frase cantada do dia · ${esc(s.art)}</small><b>“${esc(s.en)}”</b><i>${esc(s.pt)}</i></span>
+    <span class="mhoje__a">${feito?'Feita':'2 min'}</span></button>`;
+}
+const _hojeHTMLMus=hojeHTML;
+hojeHTML=function(){ const h=_hojeHTMLMus(); if(state.open) return h; return h.replace('<div class="unitbar">', musCardHoje()+'<div class="unitbar">'); };
+const _triHTMLMus=triHTML;
+triHTML=function(){
+  if(state.mus) return musHTML();
+  const h=_triHTMLMus(); if(state.conv || state.prova || state.triKit || (state.triOpen && state.triPat)) return h;
+  const L=state.triLvl || trackLvl(curLvl()), LL=MUS_LV.includes(L)?L:'B2';
+  const F=musFeitas(), n=SONGS.filter(s=>s.lvl===LL && F[s.id]).length, tot=SONGS.filter(s=>s.lvl===LL).length;
+  return h.replace('<div class="path">', `<button class="cvcard mcard2" data-muslist="1" data-muslvl="${LL}"><span class="cvcard__ic">🎵</span>
+    <span class="cvcard__b"><b>Frases cantadas ${LL}</b><small>${n} de ${tot} · frases de músicas famosas</small></span><span class="cvcard__tag mtag">Grátis</span></button><div class="path">`);
+};
+const _helpIdMus=helpId;
+helpId=function(){ if(state.mode==='tri' && state.mus) return 'mus'; return _helpIdMus(); };
+HELP.mus={tip:'Frases do dia a dia que viraram música.', steps:['Ouça a frase e leia “Como soa”.','Abra a música no YouTube e escute o cantor dizer a frase. Repita junto.','Fale a frase no microfone, emendando as palavras.','Veja a mesma ideia numa frase do dia a dia. As duas vão para a sua revisão.']};
+const _passAppMus=window.onSpeakPassApp;
+window.onSpeakPassApp=function(key, score, target){
+  if(_passAppMus) _passAppMus(key, score, target);
+  const M=state.mus; if(!M || !M.id || score<0.75) return;
+  if(key==='mus' && !M.falou){ M.falou=true; gain(5,'frase cantada');
+    const b=document.querySelector('[data-musfim]'); if(b){ b.disabled=false; b.textContent='Concluir e salvar na revisão'; }
+    const p=document.querySelector('[data-pular]'); if(p) p.remove(); }
+  if(key==='musx' && !M.falouEx){ M.falouEx=true; gain(3,'frase do dia a dia'); }
+};
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-musid],[data-muslist],[data-muslv],[data-musx],[data-mussay],[data-musouvi],[data-musyt],[data-musfim]'); if(!t) return; const d=t.dataset;
+  if(d.musid){ const s=SONGS.find(x=>x.id===d.musid); if(d.musvolta && !state.mus) state.mus={volta:d.musvolta}; musOpen({ id:d.musid, L:s.lvl, fromList: !!state.mus && !d.musvolta }); setTimeout(()=>say(s.en,0.9,null),300); return; }
+  if(d.muslist){ if(!state.mus) state.mus={volta:state.mode}; musOpen({ id:null, L:d.muslvl || (state.mus&&state.mus.L) || trackLvl(curLvl()), ouviu:false, falou:false, falouEx:false }); return; }
+  const M=state.mus; if(!M) return;
+  if(d.muslv){ M.L=d.muslv; render(); return; }
+  if(d.musx){ if(M.id && M.fromList){ M.id=null; render(); return; } musClose(); return; }
+  const s=SONGS.find(x=>x.id===M.id); if(!s) return;
+  if(d.mussay){ say(s.en,0.6,null); return; }
+  if(d.musyt){ setTimeout(()=>{ if(state.mus===M && !M.ouviu){ M.ouviu=true; render(); } }, 1500); return; }
+  if(d.musouvi){ M.ouviu=true; gain(2,'ouviu a música'); render(); return; }
+  if(d.musfim){
+    const F=musFeitas(), nova=!F[s.id]; F[s.id]=today();
+    keep(s.en, s.pt, coreOf(s.en), 'música: '+s.art); keep(s.ex[0], s.ex[1], coreOf(s.ex[0]), 'música: '+s.art);
+    if(nova) gain(10,'frase cantada');
+    save(); if(typeof renderStats==='function') renderStats();
+    toast('🎵 Salva na revisão'); if(M.volta==='hoje'){ musClose(); } else { M.id=null; render(); window.scrollTo({top:0}); }
+  }
 });
 
 /* ---------------- início ---------------- */
