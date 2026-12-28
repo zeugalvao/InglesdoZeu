@@ -1005,6 +1005,57 @@ button,.node,.nav,.lvltab,.chip,.act,.big,.grade{-webkit-user-select:none;user-s
 .mhoje__a{font-size:12px;font-weight:800;color:var(--ink-soft);white-space:nowrap}
 .mcard2{border-color:#FF86D0;background:#FFF0F9}.mtag{background:#B0287A}
 a.act{text-decoration:none}
+
+/* ===== melhorias dez/2026 ===== */
+.cn__head{display:flex;gap:12px;align-items:center;margin:0 0 10px}
+.cn__head .cn__ic{font-size:34px}.cn__head small{display:block;color:var(--ink-soft);font-weight:800;font-size:12px}.cn__head b{font-size:19px}
+.cn__steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.cn__st{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:#F2F2F2;color:var(--ink-soft)}
+.cn__st--on{background:var(--signal);color:#fff}.cn__st--ok{background:var(--green-l);color:var(--green-d)}
+.cn__stage{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#EAF6FE,#F7F0FF);border-radius:20px;padding:18px;margin:0 0 14px}
+.cn__av{display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .2s}
+.cn__av span{font-size:46px;width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;border:3px solid transparent}
+.cn__av small{font-weight:800;color:var(--ink-soft)}
+.cn__av--on{transform:scale(1.08)}.cn__av--on span{border-color:var(--signal);box-shadow:0 0 0 6px rgba(28,176,246,.18)}
+.cn__wave{font-weight:800;color:var(--ink-soft);font-size:14px;text-align:center}
+.cn__ops{display:flex;flex-direction:column;gap:8px}
+.cn__op{text-align:left;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:#fff;padding:12px 14px;font-weight:700;font-size:16px}
+.cn__op--ok{border-color:var(--green);background:var(--green-l)}.cn__op--no{border-color:var(--alert);background:#FFE9E9}
+.cn__op--nao{color:var(--ink-soft);border-style:dashed}
+.cn__comp{background:#FFF8E1;border-radius:16px;padding:12px 14px;margin:0 0 12px}.cn__comp ul{margin:6px 0 0;padding-left:20px}.cn__comp li{padding:2px 0;font-weight:600}
+.cn__line{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 8px}
+.cn__line small{font-weight:800;color:var(--ink-soft);font-size:12px}
+.cn__line--B{background:#F1F9FF;border-color:#BDE6FB}.cn__line--on{border-color:var(--signal);box-shadow:0 0 0 4px rgba(28,176,246,.15)}
+.cn__line--big .cn__en{font-size:22px}
+.cn__en{margin:2px 0 0;font-weight:800;font-size:17px}
+.cn__chat{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.cn__bub{max-width:85%;padding:10px 14px;border-radius:18px;font-weight:700}
+.cn__bub--A{background:#F2F2F2;align-self:flex-start;border-bottom-left-radius:4px}
+.cn__bub--B{background:#DDF4FF;align-self:flex-end;border-bottom-right-radius:4px}
+.cn__bub--you{border:2px dashed var(--signal);background:#fff}.cn__bub--you small{display:block;color:var(--ink-soft)}
+.cn__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 6px}
+.cn__card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:#fff;padding:12px}
+.cn__card span{font-size:26px}.cn__card b{font-size:15px}.cn__card small{color:var(--ink-soft);font-weight:700}
+.av__bar{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}
+.av__bar span{flex:1;min-width:70px;text-align:center;font-size:12px;font-weight:800;padding:6px;border-radius:10px;background:#F2F2F2;color:var(--ink-soft)}
+.av__bar .on{background:var(--signal);color:#fff}.av__bar .ok{background:var(--green-l);color:var(--green-d)}
+.av__word{font-size:34px;font-weight:900;text-align:center;margin:18px 0}
+.av__frase{font-size:22px;font-weight:800;margin:16px 0;line-height:1.5}
+.av__res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.av__res>div{border:2px solid var(--line);border-radius:16px;padding:12px}.av__res p{margin:4px 0 0;font-weight:600}
+.av__plan{background:#F7F0FF;border-radius:18px;padding:14px 16px}.av__plan ul{margin:6px 0 0;padding-left:4px;list-style:none}.av__plan li{padding:4px 0;font-weight:600}
+.sbusca{display:flex;align-items:center;gap:8px;margin:0 0 12px}.sbusca span{font-size:20px}.sbusca .field{flex:1}
+.vlist{margin-top:14px}
+.vrow{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.vrow__b{flex:1;min-width:0}.vrow__b b{font-size:17px}.vrow__pt{color:var(--green-d);font-weight:800;margin-left:6px}
+.vrow__b small{display:block;color:var(--ink-soft);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow--s b{color:#B0287A}
+.vflash{border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:30px 18px;text-align:center;margin:12px 0;cursor:pointer;background:#fff}
+.vflash__w{font-size:34px;font-weight:900;margin:0}.vflash__pt{font-size:22px;font-weight:800;color:var(--green-d);margin:10px 0 0}.vflash__ex{margin:12px 0 0;font-weight:700}
+.wpop{position:absolute;z-index:80;background:#fff;border:2px solid #84D8FF;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.wpop b{font-size:18px}.wpop__pt{margin:4px 0 8px;font-weight:800;color:var(--green-d)}
+.row__en,.card__text,.cn__en,.mcard__en{cursor:help}
+.zsheet2{position:fixed;inset:0;z-index:95;background:rgba(20,33,61,.45);display:flex;align-items:flex-end;justify-content:center}
 </style>
 
 <nav class="nav" id="nav" aria-label="Navegação">
@@ -6826,7 +6877,7 @@ const _triHTMLMus=triHTML;
 triHTML=function(){
   if(state.mus) return musHTML();
   const h=_triHTMLMus(); if(state.conv || state.prova || state.triKit || (state.triOpen && state.triPat)) return h;
-  const L=state.triLvl || trackLvl(curLvl()), LL=MUS_LV.includes(L)?L:'B2';
+  const L=state.triLvl || trackLvl(curLvl()), LL=MUS_LV.includes(L)?L:(L==='A1'?'A2':'B2');
   const F=musFeitas(), n=SONGS.filter(s=>s.lvl===LL && F[s.id]).length, tot=SONGS.filter(s=>s.lvl===LL).length;
   return h.replace('<div class="path">', `<button class="cvcard mcard2" data-muslist="1" data-muslvl="${LL}"><span class="cvcard__ic">🎵</span>
     <span class="cvcard__b"><b>Frases cantadas ${LL}</b><small>${n} de ${tot} · frases de músicas famosas</small></span><span class="cvcard__tag mtag">Grátis</span></button><div class="path">`);
@@ -6862,6 +6913,628 @@ document.addEventListener('click', e=>{
     toast('🎵 Salva na revisão'); if(M.volta==='hoje'){ musClose(); } else { M.id=null; render(); window.scrollTo({top:0}); }
   }
 });
+
+const A1_PATS=[{"id": "a1name", "lvl": "A1", "en": "Hi, my name is ___.", "pt": "Oi, meu nome é ___.", "tip": "Para se apresentar: \"my name is\" ou só \"I'm\". \"Nice to meet you\" fecha a apresentação.", "slots": [{"en": "Paulo", "pt": "Paulo"}, {"en": "Ana, and I'm from Brazil", "pt": "Ana, e eu sou do Brasil"}, {"en": "Carlos, nice to meet you", "pt": "Carlos, prazer em te conhecer"}, {"en": "Julia, I'm a teacher", "pt": "Julia, eu sou professora"}, {"en": "Marcos, I live in São Paulo", "pt": "Marcos, eu moro em São Paulo"}]}, {"id": "a1age", "lvl": "A1", "en": "I'm ___ years old.", "pt": "Eu tenho ___ anos.", "tip": "Em inglês idade usa \"to be\": I AM 30 years old. Nunca \"I have 30 years\".", "slots": [{"en": "twenty-five", "pt": "vinte e cinco"}, {"en": "thirty", "pt": "trinta"}, {"en": "forty-two", "pt": "quarenta e dois"}, {"en": "eighteen", "pt": "dezoito"}, {"en": "fifty-six", "pt": "cinquenta e seis"}]}, {"id": "a1howmuch", "lvl": "A1", "en": "How much is ___?", "pt": "Quanto custa ___?", "tip": "Preços: \"It's five dollars\" ou só \"Five ninety-nine\" (5,99).", "slots": [{"en": "this coffee", "pt": "este café"}, {"en": "the ticket", "pt": "a passagem"}, {"en": "this shirt", "pt": "esta camisa"}, {"en": "a bottle of water", "pt": "uma garrafa de água"}, {"en": "the room per night", "pt": "o quarto por noite"}]}, {"id": "a1when", "lvl": "A1", "en": "The meeting is ___.", "pt": "A reunião é ___.", "tip": "Dias da semana usam \"on\" (on Monday). Horas usam \"at\" (at ten).", "slots": [{"en": "on Monday", "pt": "na segunda-feira"}, {"en": "on Friday at ten", "pt": "na sexta às dez"}, {"en": "on March fifth", "pt": "no dia cinco de março"}, {"en": "tomorrow at three", "pt": "amanhã às três"}, {"en": "on Wednesday morning", "pt": "na quarta de manhã"}]}, {"id": "a1this", "lvl": "A1", "en": "This is ___.", "pt": "Este é ___.", "tip": "Para apresentar alguém, aponte e diga \"This is...\". Não precisa de \"he is\".", "slots": [{"en": "my husband", "pt": "meu marido"}, {"en": "my son", "pt": "meu filho"}, {"en": "my brother", "pt": "meu irmão"}, {"en": "my boss", "pt": "meu chefe"}, {"en": "my friend Pedro", "pt": "meu amigo Pedro"}]}, {"id": "a1like", "lvl": "A1", "en": "I would like ___, please.", "pt": "Eu gostaria de ___, por favor.", "tip": "\"I would like\" (ou \"I'd like\") é o jeito educado de pedir. Mais gentil que \"I want\".", "slots": [{"en": "a coffee", "pt": "um café"}, {"en": "the menu", "pt": "o cardápio"}, {"en": "some water", "pt": "um pouco de água"}, {"en": "the check", "pt": "a conta"}, {"en": "a table for two", "pt": "uma mesa para dois"}]}, {"id": "a1where", "lvl": "A1", "en": "Where is ___?", "pt": "Onde fica ___?", "tip": "Comece com \"Excuse me\" antes de perguntar a um desconhecido.", "slots": [{"en": "the bathroom", "pt": "o banheiro"}, {"en": "the bank", "pt": "o banco"}, {"en": "the bus stop", "pt": "o ponto de ônibus"}, {"en": "the hospital", "pt": "o hospital"}, {"en": "the nearest pharmacy", "pt": "a farmácia mais próxima"}]}, {"id": "a1every", "lvl": "A1", "en": "I ___ every day.", "pt": "Eu ___ todos os dias.", "tip": "Presente simples para rotina: I work, I study. Com he/she ganha -s: she works.", "slots": [{"en": "work", "pt": "trabalho"}, {"en": "drink coffee", "pt": "tomo café"}, {"en": "walk to work", "pt": "vou a pé para o trabalho"}, {"en": "study English", "pt": "estudo inglês"}, {"en": "cook dinner", "pt": "faço o jantar"}]}, {"id": "a1wheredo", "lvl": "A1", "en": "Where do you ___?", "pt": "Onde você ___?", "tip": "Perguntas no presente usam \"do\": Where do you live? What do you do?", "slots": [{"en": "live", "pt": "mora"}, {"en": "work", "pt": "trabalha"}, {"en": "study", "pt": "estuda"}, {"en": "buy food", "pt": "compra comida"}, {"en": "go on weekends", "pt": "vai nos fins de semana"}]}, {"id": "a1have", "lvl": "A1", "en": "Do you have this in ___?", "pt": "Vocês têm isso em ___?", "tip": "Em loja: cores e tamanhos. \"Small, medium, large\" = P, M, G.", "slots": [{"en": "blue", "pt": "azul"}, {"en": "black", "pt": "preto"}, {"en": "a smaller size", "pt": "um tamanho menor"}, {"en": "a bigger size", "pt": "um tamanho maior"}, {"en": "medium", "pt": "tamanho médio"}]}];
+
+/* ==================================================================
+   MELHORIAS DEZ/2026 — parte 1: rotina 30 min, Trilha A1, Cena do dia
+   ================================================================== */
+/* ---------- preset 30 min ---------- */
+(function(){ const old=Object.assign({}, RITMOS); Object.keys(RITMOS).forEach(k=>delete RITMOS[k]);
+  RITMOS.trinta={n:'30 min',k:'T'}; Object.assign(RITMOS, old); })();
+MISSIONS.forEach(m=>{ if(['rev1','fabrica','diario','provadia'].includes(m.id)) m.r+='T'; if(m.id==='video') m.r='I'; });
+MISSIONS.splice(MISSIONS.findIndex(m=>m.id==='video'), 0,
+  {id:'cena', slot:'Almoço', t:'Cena do dia', min:8, r:'LPIT', why:'Uma conversa curta do dia a dia americano: você ouve sem legenda, depois com legenda, repete junto e por fim faz o papel de uma das pessoas.'});
+function eTrinta(){ return !!(state.profile && state.profile.ritmo==='trinta'); }
+const _mMin30=mMin;
+mMin=function(m){ if(eTrinta() && m.id==='diario') return 7; return _mMin30(m); };
+metaMin=function(){ return missionsToday().filter(m=>!m.weekend && !(eTrinta() && m.id==='provadia')).reduce((a,m)=>a+mMin(m),0); };
+function ritmoMin(k){ const R=RITMOS[k]; return MISSIONS.filter(m=>m.r.includes(R.k) && !m.weekend && !(k==='trinta' && m.id==='provadia'))
+  .reduce((a,m)=>a+(k==='trinta'&&m.id==='diario'?7:(k==='intenso'&&m.minI)?m.minI:m.min),0); }
+const _hojeHTML30=hojeHTML;
+hojeHTML=function(){
+  let h=_hojeHTML30(); if(!eTrinta() || state.open) return h;
+  const r=dayRec(), ms=missionsToday().filter(m=>m.id!=='provadia');
+  h=h.replace(/(\d+) de (\d+) missões/, `${ms.filter(m=>r.done[m.id]).length} de ${ms.length} missões`);
+  return h.replace(/(<span class="mis__slot">)Antes de dormir(<\/span><span class="mis__t">Prova do dia)/, '$1Bônus · vale reembolso$2')
+    .replace(/(Prova do dia<\/span>\s*<span class="pnode__s">)Antes de dormir · 12 min/, '$1Bônus · vale reembolso');
+};
+
+/* ---------- Trilha A1 ---------- */
+PATTERNS.unshift(...A1_PATS);
+const A1_IDS=A1_PATS.map(p=>p.id);
+Object.values(TRACKS).forEach(T=>{ T.pats=[...A1_IDS, ...T.pats.filter(x=>!A1_IDS.includes(x))]; });
+const _patsForA1=patsFor;
+patsFor=function(l){ if(l==='A1') return PATTERNS.filter(p=>p.lvl==='A1'); return _patsForA1(l); };
+const _triHTMLA1=triHTML;
+triHTML=function(){
+  if(!state.triLvl && curLvl()==='A1') state.triLvl='A1';
+  const h=_triHTMLA1();
+  return h.replace('<div class="chips"><button class="chip" data-trilvl="A2"',
+    `<div class="chips"><button class="chip" data-trilvl="A1" aria-pressed="${state.triLvl==='A1'}">A1 · ${LVL_NAME.A1}${curLvl()==='A1'?' ●':''}</button><button class="chip" data-trilvl="A2"`)
+    .replace('<div class="lvltabs"><button class="lvltab" data-trilvl="A2"', `<div class="lvltabs"><button class="lvltab" data-trilvl="A1" aria-pressed="${(state.triLvl||'')==='A1'}">A1${curLvl()==='A1'?' •':''}</button><button class="lvltab" data-trilvl="A2"`);
+};
+if(typeof licaoDaVezPat==='function'){ const _ldv=licaoDaVezPat; licaoDaVezPat=function(){
+  if(curLvl()==='A1'){ const A=aprovSet(); const p=A1_PATS.find(p=>!A.has(curTrack()+'/pat:'+p.id)); if(p) return p.id; } return _ldv(); }; }
+
+/* ---------- Cena do dia: conversas curtas da vida real americana ---------- */
+const CENAS=[
+ {id:'cafe',lvl:'A1',t:'Pedindo um café',ic:'☕',A:'Barista',B:'Você',
+  l:[['A','Hi! What can I get for you?','Oi! O que vai ser?'],['B','Hi. Can I get a medium coffee, please?','Oi. Pode me ver um café médio, por favor?'],['A','Sure. For here or to go?','Claro. Para tomar aqui ou para viagem?'],['B','To go, please.','Para viagem, por favor.'],['A','Can I get a name for the order?','Qual nome coloco no pedido?'],['B','It\'s Paulo.','É Paulo.'],['A','Great. That\'s four fifty.','Ótimo. Dá quatro e cinquenta.'],['B','Here you go. Thanks!','Aqui está. Obrigado!']],
+  comp:['O atendente pergunta seu nome para escrever no copo. É normal, não é intimidade.','“For here or to go?” é a pergunta padrão em qualquer cafeteria.','Diga “please” e “thanks”, mas sem formalidade. Um sorriso rápido basta.','A maquininha pode sugerir gorjeta. No balcão ela é opcional.'],
+  q:['O cliente vai tomar o café onde?',['Na cafeteria','Vai levar para viagem','Vai receber em casa'],1]},
+ {id:'vizinho',lvl:'A1',t:'Cumprimentando o vizinho',ic:'🏡',A:'Vizinho',B:'Você',
+  l:[['A','Hey, how\'s it going?','E aí, tudo certo?'],['B','Pretty good, thanks. How about you?','Tudo bem, obrigado. E você?'],['A','Not bad. Nice weather today, huh?','Nada mal. Tempo bom hoje, né?'],['B','Yeah, it\'s beautiful.','É, está lindo.'],['A','Have a good one!','Tenha um bom dia!'],['B','You too. See you later!','Você também. Até mais!']],
+  comp:['“How\'s it going?” não é uma pergunta de verdade: responda curto e devolva.','Falar do tempo é o assunto neutro favorito dos americanos.','Contato visual rápido e sorriso. Ninguém para a caminhada para isso.','“Have a good one” serve para qualquer hora do dia.'],
+  q:['O vizinho quer uma conversa longa?',['Sim, quer saber da sua vida','Não, é só um cumprimento rápido','Ele está reclamando do tempo'],1]},
+ {id:'caixa',lvl:'A2',t:'No caixa do mercado',ic:'🛒',A:'Caixa',B:'Você',
+  l:[['A','Did you find everything okay?','Encontrou tudo certinho?'],['B','Yes, thanks.','Sim, obrigado.'],['A','Do you need a bag?','Precisa de sacola?'],['B','No, I\'m good. I have one.','Não, tudo bem. Eu tenho uma.'],['A','Your total is twenty-three eighty.','Seu total dá vinte e três e oitenta.'],['B','Can I pay with card?','Posso pagar no cartão?'],['A','Sure, go ahead. Do you want your receipt?','Claro, pode passar. Quer o comprovante?'],['B','No, thank you. Have a nice day.','Não, obrigado. Tenha um bom dia.']],
+  comp:['“I\'m good” aqui quer dizer “não, obrigado”.','Você mesmo insere ou aproxima o cartão na maquininha.','O caixa puxa um papo rápido. Responda curto e simpático.'],
+  q:['O cliente aceitou a sacola?',['Sim','Não, ele já tinha uma','Pediu duas'],1]},
+ {id:'direcao',lvl:'A2',t:'Pedindo informação na rua',ic:'🗺️',A:'Pedestre',B:'Você',
+  l:[['B','Excuse me, sorry to bother you.','Com licença, desculpe incomodar.'],['A','No problem. What\'s up?','Sem problema. O que foi?'],['B','Do you know where the subway station is?','Você sabe onde fica a estação de metrô?'],['A','Yeah, go straight two blocks and turn left. You can\'t miss it.','Sei, siga reto dois quarteirões e vire à esquerda. Não tem erro.'],['B','Two blocks and left. Got it. Thank you so much!','Dois quarteirões e à esquerda. Entendi. Muito obrigado!'],['A','You\'re welcome. Have a good day!','De nada. Bom dia!']],
+  comp:['Comece sempre com “Excuse me”.','Distância nos EUA é contada em “blocks” (quarteirões).','Repetir a instrução (“Two blocks and left”) é educado e confirma que você entendeu.','Mantenha uns passos de distância: americanos valorizam o espaço pessoal.'],
+  q:['Para onde a pessoa deve virar?',['Para a direita','Para a esquerda','Não precisa virar'],1]},
+ {id:'smalltalk',lvl:'A2',t:'Papo rápido com o colega',ic:'💼',A:'Colega',B:'Você',
+  l:[['A','Hey! How was your weekend?','Oi! Como foi seu fim de semana?'],['B','It was great, thanks. I went to the beach with my family.','Foi ótimo, obrigado. Fui à praia com minha família.'],['A','Oh, nice! Lucky you.','Ah, que legal! Sorte sua.'],['B','How about you? Did you do anything fun?','E você? Fez algo divertido?'],['A','Not really. I just stayed home and watched a movie.','Não muito. Só fiquei em casa e vi um filme.'],['B','Sounds relaxing.','Parece relaxante.'],['A','Yeah, it was. Okay, see you at the meeting.','É, foi. Bom, te vejo na reunião.'],['B','Sounds good. See you there.','Combinado. Te vejo lá.']],
+  comp:['Segunda-feira = “How was your weekend?”. Responda em uma frase e devolva a pergunta.','“Sounds good” fecha qualquer combinado.','No small talk evite salário, política e religião.'],
+  q:['O que o colega fez no fim de semana?',['Foi à praia','Ficou em casa e viu um filme','Trabalhou'],1]},
+ {id:'restaurante',lvl:'A2',t:'Pedindo a conta',ic:'🍽️',A:'Garçom',B:'Você',
+  l:[['A','How is everything tasting?','Está tudo gostoso?'],['B','Everything is great, thanks.','Está tudo ótimo, obrigado.'],['A','Can I get you anything else? Dessert, coffee?','Mais alguma coisa? Sobremesa, café?'],['B','No, thanks. Could we get the check, please?','Não, obrigado. Pode trazer a conta, por favor?'],['A','Sure. Are you paying together or separately?','Claro. Vão pagar junto ou separado?'],['B','Separately, please.','Separado, por favor.'],['A','No problem. I\'ll be right back.','Sem problema. Já volto.']],
+  comp:['O garçom passa várias vezes perguntando se está tudo bem. É normal.','A conta só vem quando você pede: “the check”.','Gorjeta de 15% a 20% é esperada nos EUA.','Dividir a conta (“separately”) é comum e ninguém estranha.'],
+  q:['Como eles vão pagar?',['Juntos','Separado','Um paga tudo'],1]},
+ {id:'hotel',lvl:'A2',t:'Check-in no hotel',ic:'🏨',A:'Recepção',B:'Você',
+  l:[['A','Hi, welcome! Checking in?','Olá, bem-vindo! Vai fazer check-in?'],['B','Yes. I have a reservation under Silva.','Sim. Tenho uma reserva no nome de Silva.'],['A','Let me see. Yes, three nights. Can I see your ID?','Deixa eu ver. Sim, três noites. Posso ver seu documento?'],['B','Here you go. What time is breakfast?','Aqui está. Que horas é o café da manhã?'],['A','From six to ten in the lobby. You\'re in room five twelve.','Das seis às dez, no saguão. Você está no quarto 512.'],['B','Thank you. What\'s the Wi-Fi password?','Obrigado. Qual é a senha do Wi-Fi?'],['A','It\'s on the card with your key. Enjoy your stay!','Está no cartão com a sua chave. Boa estadia!']],
+  comp:['“Under Silva” = no nome de Silva.','Eles pedem documento e um cartão para caução. É padrão.','Perguntar a senha do Wi-Fi é completamente normal.'],
+  q:['Em qual quarto ele vai ficar?',['215','512','502'],1]},
+ {id:'farmacia',lvl:'A2',t:'Na farmácia',ic:'💊',A:'Farmacêutico',B:'Você',
+  l:[['A','Hi there. Can I help you find something?','Oi. Posso ajudar a encontrar algo?'],['B','Yes, please. I have a headache. Do you have something for it?','Sim, por favor. Estou com dor de cabeça. Tem algo para isso?'],['A','Sure. This one works well. Read the dose on the box.','Claro. Este funciona bem. Leia a dose na caixa.'],['B','Do I need a prescription?','Preciso de receita?'],['A','No, it\'s over the counter.','Não, é de venda livre.'],['B','Great. I\'ll take it.','Ótimo. Vou levar.']],
+  comp:['Remédio comum fica nas prateleiras: “over the counter”.','O farmacêutico ajuda sem problema. Pergunte à vontade.','“I\'ll take it” serve para qualquer compra: “vou levar”.'],
+  q:['Precisa de receita?',['Sim, sempre','Não, é de venda livre','Só para estrangeiros'],1]},
+ {id:'devolver',lvl:'B1',t:'Devolvendo um produto',ic:'🧥',A:'Atendente',B:'Você',
+  l:[['A','Hi, how can I help you?','Oi, como posso te ajudar?'],['B','Hi. I\'d like to return this jacket. It doesn\'t fit.','Oi. Eu queria devolver esta jaqueta. Ela não serviu.'],['A','No problem. Do you have the receipt?','Sem problema. Você tem o recibo?'],['B','Yes, here it is. I bought it last week.','Sim, aqui está. Comprei semana passada.'],['A','Would you like a refund or an exchange?','Prefere o dinheiro de volta ou a troca?'],['B','Can I exchange it for a larger size?','Posso trocar por um tamanho maior?'],['A','Sure. Let me check if we have it in the back.','Claro. Deixa eu ver se temos no estoque.'],['B','Great, thanks. I appreciate it.','Ótimo, obrigado. Agradeço.']],
+  comp:['Nos EUA devolver é comum e ninguém se ofende.','“Refund” = dinheiro de volta. “Exchange” = troca.','“I appreciate it” soa educado e natural.'],
+  q:['O que o cliente escolheu?',['O dinheiro de volta','Trocar por um tamanho maior','Ficar com a jaqueta'],1]},
+ {id:'ligacao',lvl:'B1',t:'Marcando consulta por telefone',ic:'📞',A:'Recepcionista',B:'Você',
+  l:[['A','Good morning, Bright Dental. This is Kate speaking.','Bom dia, Bright Dental. Kate falando.'],['B','Hi, Kate. I\'d like to make an appointment, please.','Oi, Kate. Eu gostaria de marcar uma consulta, por favor.'],['A','Sure. Are you a new patient?','Claro. Você é paciente novo?'],['B','Yes, I am.','Sou, sim.'],['A','We have an opening on Thursday at two. Does that work for you?','Temos um horário na quinta às duas. Funciona para você?'],['B','Thursday at two works.','Quinta às duas está ótimo.'],['A','Perfect. Can I have your name and phone number?','Perfeito. Pode me passar seu nome e telefone?'],['B','Sure. It\'s Paulo Silva, P-A-U-L-O.','Claro. É Paulo Silva, P-A-U-L-O.']],
+  comp:['Ao telefone eles se apresentam pelo nome: “This is Kate”.','“Does that work for you?” é o jeito educado de propor um horário.','Soletre seu nome. Nomes brasileiros quase sempre precisam.'],
+  q:['Quando é a consulta?',['Quinta às duas','Terça às duas','Quinta às dez'],0]},
+ {id:'uber',lvl:'B1',t:'Corrida de Uber',ic:'🚗',A:'Motorista',B:'Você',
+  l:[['A','Hi, are you Paulo?','Oi, você é o Paulo?'],['B','Yes, that\'s me. Going to the airport, right?','Sim, sou eu. Para o aeroporto, certo?'],['A','That\'s right. Do you have any bags?','Isso. Tem malas?'],['B','Just this one. Can I put it in the trunk?','Só esta. Posso colocar no porta-malas?'],['A','Sure. So, where are you flying today?','Claro. E aí, para onde você vai voar hoje?'],['B','I\'m going back to Brazil.','Estou voltando para o Brasil.'],['A','Oh, cool! Safe travels.','Ah, legal! Boa viagem.']],
+  comp:['Confirme o nome antes de entrar no carro.','Muitos passageiros sentam atrás. É normal.','O motorista puxa conversa leve. Responda curto se quiser.','A gorjeta é dada pelo app.'],
+  q:['Para onde o passageiro vai?',['Para o hotel','Para o aeroporto','Para o centro'],1]},
+ {id:'reuniao',lvl:'B1',t:'Atualização na reunião',ic:'📊',A:'Gerente',B:'Você',
+  l:[['A','Okay, let\'s get started. Paulo, can you give us a quick update?','Bom, vamos começar. Paulo, pode dar uma atualização rápida?'],['B','Sure. We finished the first part of the project last week.','Claro. Terminamos a primeira parte do projeto semana passada.'],['A','Great. Any problems so far?','Ótimo. Algum problema até agora?'],['B','Just one. The client asked for some changes, so we need two more days.','Só um. O cliente pediu algumas mudanças, então precisamos de mais dois dias.'],['A','That\'s fine. Can you send me the new timeline?','Tudo bem. Pode me mandar o novo cronograma?'],['B','Absolutely. I\'ll send it by the end of the day.','Com certeza. Mando até o fim do dia.']],
+  comp:['Seja direto: comece pelo resultado.','Fale do problema já com a solução junto.','Chamar o chefe pelo primeiro nome é normal nos EUA.'],
+  q:['Por que o projeto vai atrasar?',['O time ficou doente','O cliente pediu mudanças','Faltou dinheiro'],1]},
+ {id:'entrevista',lvl:'B2',t:'Entrevista de emprego',ic:'🤝',A:'Entrevistadora',B:'Você',
+  l:[['A','So, tell me a little about yourself.','Então, me fale um pouco sobre você.'],['B','Sure. I\'ve worked in sales for eight years, mostly with small businesses.','Claro. Trabalho com vendas há oito anos, principalmente com pequenas empresas.'],['A','What would you say is your biggest strength?','Qual você diria que é seu ponto mais forte?'],['B','I\'d say building relationships. My clients trust me and keep coming back.','Eu diria construir relacionamentos. Meus clientes confiam em mim e sempre voltam.'],['A','Why do you want to work here?','Por que você quer trabalhar aqui?'],['B','I really like your products, and I want to grow with a team like yours.','Gosto muito dos seus produtos e quero crescer com um time como o seu.'],['A','Do you have any questions for us?','Você tem alguma pergunta para nós?'],['B','Yes. What does a typical day look like in this role?','Sim. Como é um dia típico nessa função?']],
+  comp:['Aperto de mão firme e contato visual direto passam confiança.','“Tell me about yourself” = um resumo profissional de 1 minuto, não a vida pessoal.','Fale de resultados, de preferência com números.','Sempre tenha uma pergunta para fazer no final.'],
+  q:['Qual o ponto forte do candidato?',['Falar outras línguas','Construir relacionamentos','Trabalhar sozinho'],1]},
+ {id:'reclamacao',lvl:'B2',t:'Reclamando com educação',ic:'🛎️',A:'Recepção',B:'Você',
+  l:[['A','Front desk, how can I help?','Recepção, como posso ajudar?'],['B','Hi, I\'m in room three oh four. Sorry to bother you, but the air conditioning isn\'t working.','Oi, estou no quarto 304. Desculpe incomodar, mas o ar-condicionado não está funcionando.'],['A','Oh, I\'m so sorry about that. I\'ll send someone up right away.','Ah, sinto muito. Vou mandar alguém subir agora mesmo.'],['B','Thanks. If it can\'t be fixed tonight, could I switch rooms?','Obrigado. Se não der para consertar hoje, eu poderia trocar de quarto?'],['A','Of course. We\'ll take care of it either way.','Claro. Vamos resolver de qualquer jeito.'],['B','I really appreciate it.','Agradeço muito.']],
+  comp:['Reclamar com educação funciona: “Sorry to bother you, but…”.','Já proponha uma solução: “could I switch rooms?”.','Tom calmo. Levantar a voz pega muito mal.'],
+  q:['Qual é o problema?',['O chuveiro','O ar-condicionado','A internet'],1]}
+];
+function cenaDoDia(){
+  const G=state.game, F=G.cenas||(G.cenas={});
+  if(G.cenaHoje && G.cenaHoje.d===today() && CENAS.find(c=>c.id===G.cenaHoje.id)) return CENAS.find(c=>c.id===G.cenaHoje.id);
+  const L=lvlIdx(curLvl());
+  const ok=CENAS.filter(c=>lvlIdx(c.lvl)<=Math.max(L,1)+(L>=2?0:0));
+  const nao=ok.filter(c=>!F[c.id]); const base=nao.length?nao:ok;
+  const c=base[dayNum()%base.length]; G.cenaHoje={d:today(), id:c.id}; return c;
+}
+/* duas vozes diferentes para as duas pessoas */
+function vozesCena(){
+  const en=voices.filter(v=>/^en/i.test(v.lang)); const us=en.filter(v=>/US/i.test(v.lang));
+  const pool=us.length>=2?us:en; const fem=pool.find(v=>/female|samantha|zira|aria|jenny|google us english/i.test(v.name));
+  const a=fem||pool[0]||null, b=pool.find(v=>v!==a)||a;
+  return {A:a, B:b};
+}
+function velVoz(){ return (state.game && state.game.ttsVel) || 1; }
+let cenaFila=null;
+function falarCena(lines, onLine, onEnd, rate){
+  if(!('speechSynthesis' in window)){ onEnd && onEnd(); return; }
+  speechSynthesis.cancel(); const V=vozesCena(); const tok={}; cenaFila=tok; let i=0;
+  const next=()=>{ if(cenaFila!==tok) return; if(i>=lines.length){ cenaFila=null; onEnd && onEnd(); return; }
+    const [who,en]=lines[i]; onLine && onLine(i);
+    const u=new SpeechSynthesisUtterance(en); u.lang='en-US'; u.rate=(rate||0.95)*velVoz();
+    const v=V[who]; if(v) u.voice=v; if(V.A===V.B) u.pitch = who==='A'?1.2:0.85;
+    u.onend=u.onerror=()=>{ i++; setTimeout(next, 350); }; speechSynthesis.speak(u); };
+  next();
+}
+function pararCena(){ cenaFila=null; if('speechSynthesis' in window) speechSynthesis.cancel(); }
+function cenaAtual(){ const C=state.cn; return C && CENAS.find(c=>c.id===C.id); }
+function cenaInit(c){ state.cn={ id:c.id, step:1, q:null, sh:0, rp:0, rpShow:false, falando:-1, livre:false }; }
+function cenaBody(){
+  if(!state.cn || (!state.cn.livre && state.cn.id!==cenaDoDia().id)) cenaInit(cenaDoDia());
+  const C=state.cn, c=cenaAtual(), feita=(state.game.cenas||{})[c.id];
+  const passos=['Ouvir sem legenda','Com legenda','Repetir junto','Sua vez'];
+  const tabs=`<div class="cn__steps">${passos.map((p,i)=>`<span class="cn__st ${C.step===i+1?'cn__st--on':C.step>i+1?'cn__st--ok':''}">${C.step>i+1?'✓':i+1} ${p}</span>`).join('')}</div>`;
+  const head=`<div class="cn__head"><span class="cn__ic">${c.ic}</span><div><small>Cena ${c.lvl} · ${esc(c.A)} e ${esc(c.B.toLowerCase())}</small><b>${esc(c.t)}</b></div></div>`;
+  const avat=(who)=>`<div class="cn__av ${C.falando>=0&&c.l[C.falando][0]===who?'cn__av--on':''}"><span>${who==='A'?'🧑':'🙂'}</span><small>${esc(who==='A'?c.A:c.B)}</small></div>`;
+  let body='';
+  if(C.step===1){
+    body=`<div class="cn__stage">${avat('A')}<div class="cn__wave">${C.falando>=0?'🔊 …':'🔇 sem legenda'}</div>${avat('B')}</div>
+      <div class="acts acts--bare" style="justify-content:center"><button class="act act--main" data-cnplay="all">${C.falando>=0?'■ Parar':'▶ Ouvir a conversa'}</button><button class="act" data-cnplay="slow">🐢 Mais devagar</button></div>
+      <p class="cv__q" style="margin-top:16px">${esc(c.q[0])}</p>
+      <div class="cn__ops">${c.q[1].map((o,i)=>`<button class="cn__op ${C.q===null?'':i===c.q[2]?'cn__op--ok':i===C.q?'cn__op--no':''}" data-cnq="${i}" ${C.q!==null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+      ${C.q!==null?`<p class="msg">${C.q===c.q[2]?'✓ Isso mesmo! Você entendeu sem legenda.':'Quase. Vamos ver a conversa com legenda e você vai perceber.'}</p><button class="big" data-cnstep="2">Continuar: ver com legenda</button>`:'<p class="sc__l">Ouça quantas vezes quiser antes de responder.</p>'}`;
+  } else if(C.step===2){
+    body=`<div class="cn__comp"><b>👀 Como eles se comportam</b><ul>${c.comp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="acts acts--bare"><button class="act" data-cnplay="all">${C.falando>=0?'■ Parar':'▶ Ouvir tudo de novo'}</button><button class="act" data-cnsaveall="1">+ Salvar as frases na revisão</button></div>
+      ${c.l.map((x,i)=>`<div class="cn__line cn__line--${x[0]} ${C.falando===i?'cn__line--on':''}"><button class="row__play" data-cnline="${i}" aria-label="Ouvir">▶</button>
+        <div><small>${esc(x[0]==='A'?c.A:c.B)}</small><p class="cn__en">${markedHTML(x[1])}</p><p class="row__pt">${esc(x[2])}</p></div></div>`).join('')}
+      <button class="big" data-cnstep="3" style="margin-top:12px">Continuar: repetir junto</button>`;
+  } else if(C.step===3){
+    const x=c.l[C.sh];
+    body=`<p class="sc__l">Frase ${C.sh+1} de ${c.l.length}. Ouça e repita junto, copiando o ritmo e a entonação.</p>
+      <div class="cn__line cn__line--${x[0]} cn__line--big"><div><small>${esc(x[0]==='A'?c.A:c.B)}</small><p class="cn__en">${markedHTML(x[1])}</p><p class="row__pt">${esc(x[2])}</p></div></div>
+      <div class="acts acts--bare"><button class="act" data-cnline="${C.sh}">▶ Ouvir</button><button class="act" data-cnline="${C.sh}" data-slow="1">🐢 Devagar</button>
+        ${SRec?`<button class="act act--main" data-listen="cnsh" data-target="${esc(x[1])}" data-pass="0.7" data-cum="1">🎤 Repetir</button>`:''}</div>${SRec?listenOut('cnsh'):''}
+      <button class="big ${C.shOk?'':'big--ghost'}" data-cnnext="sh" style="margin-top:12px">${C.sh+1<c.l.length?'Próxima frase':'Continuar: sua vez'}</button>`;
+  } else if(C.step===4){
+    const prox=c.l.findIndex((x,i)=>i>=C.rp && x[0]==='B');
+    if(prox<0) body=cenaFimHTML(c, feita);
+    else { const x=c.l[prox], antes=c.l.slice(0,prox);
+      body=`<p class="sc__l">Agora é a sua vez. ${esc(c.A)} fala, e você responde em voz alta.</p>
+        <div class="cn__chat">${antes.map(y=>`<div class="cn__bub cn__bub--${y[0]}">${esc(y[1])}</div>`).join('')}
+          <div class="cn__bub cn__bub--B cn__bub--you"><small>Diga em inglês:</small> ${esc(x[2])}${C.rpShow?`<br><b>${esc(x[1])}</b>`:''}</div></div>
+        <div class="acts acts--bare">${SRec?`<button class="act act--main" data-listen="cnrp" data-target="${esc(x[1])}" data-pass="0.65" data-cum="1">🎤 Responder</button>`:''}
+          <button class="act" data-cnshow="1">${C.rpShow?'▶ Ouvir a resposta':'💡 Mostrar em inglês'}</button><button class="act" data-cnnext="rp">${SRec?'Pular':'Já falei'}</button></div>${SRec?listenOut('cnrp'):''}`; }
+  }
+  return `<div class="cn">${head}${tabs}${body}</div>`;
+}
+function cenaFimHTML(c, feita){
+  if(!feita || feita!==today()){ const G=state.game; (G.cenas||(G.cenas={}))[c.id]=today(); gain(15,'cena concluída');
+    if(missionsToday().some(m=>m.id==='cena') && !state.cn.livre) markDone('cena', true); save(); }
+  return `<div class="donecard"><div class="donecard__ic">🎬</div><p class="prova__msg"><b>Cena concluída!</b> Você ouviu, entendeu, repetiu e fez a sua parte na conversa. Amanhã tem cena nova.</p></div>
+    <div class="acts acts--bare" style="justify-content:center"><button class="act" data-cnstep="4" data-reset="1">Fazer o papel de novo</button><button class="act" data-cnlista="1">Ver outras cenas</button></div>`;
+}
+const _missionBodyCena=missionBody;
+missionBody=function(m){ if(m.id==='cena') return cenaBody(); return _missionBodyCena(m); };
+ICON.cena='🎬';
+TASK_HINT.cena='Termina quando você completa os 4 passos da cena: ouvir, ver com legenda, repetir e fazer o seu papel.';
+HELP.cena={tip:'Uma conversa curta da vida real em 4 passos.', steps:['Ouça a conversa sem legenda e responda a pergunta.','Veja com legenda e leia como os americanos se comportam nessa situação.','Repita cada frase junto com o áudio.','Faça o papel de uma das pessoas: o app fala a outra parte e você responde.']};
+const _taskProgCena=taskProg;
+taskProg=function(id){ if(id==='cena'){ if(dayRec().done.cena) return 1; const C=state.cn; return C ? Math.min(0.95,(C.step-1)/4) : 0; } return _taskProgCena(id); };
+const _passCena=window.onSpeakPassApp;
+window.onSpeakPassApp=function(key, score, target){
+  if(_passCena) _passCena(key, score, target);
+  const C=state.cn; if(!C) return; const c=cenaAtual();
+  if(key==='cnsh' && score>=0.7 && C.step===3){ C.shOk=true; const at=C.sh; setTimeout(()=>{ if(state.cn===C && C.sh===at){ cenaAvancarSh(); } }, 1200); }
+  if(key==='cnrp' && score>=0.65 && C.step===4){ const at=C.rp; setTimeout(()=>{ if(state.cn===C && C.rp===at) cenaAvancarRp(); }, 900); }
+};
+function cenaAvancarSh(){ const C=state.cn, c=cenaAtual(); C.shOk=false; scMem.cnsh='';
+  if(C.sh+1<c.l.length){ C.sh++; render(); say(c.l[C.sh][1],0.9,null); } else { C.step=4; C.rp=0; cenaRpFalarA(); render(); } }
+function cenaRpFalarA(){ const C=state.cn, c=cenaAtual(); const prox=c.l.findIndex((x,i)=>i>=C.rp && x[0]==='B');
+  const fala=c.l.slice(C.rp, prox<0?c.l.length:prox).filter(x=>x[0]==='A'); if(fala.length) setTimeout(()=>falarCena(fala,null,null), 300); }
+function cenaAvancarRp(){ const C=state.cn, c=cenaAtual(); scMem.cnrp=''; C.rpShow=false;
+  const prox=c.l.findIndex((x,i)=>i>=C.rp && x[0]==='B'); C.rp = prox<0 ? c.l.length : prox+1; cenaRpFalarA(); render(); }
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-cnplay],[data-cnq],[data-cnstep],[data-cnline],[data-cnnext],[data-cnshow],[data-cnsaveall],[data-cnopen],[data-cnlista],[data-cnfechar]'); if(!t) return;
+  const d=t.dataset;
+  if(d.cnopen){ const c=CENAS.find(x=>x.id===d.cnopen); pararCena(); cenaInit(c); state.cn.livre=true; state.cnFree=true; state.mode='sit'; setModeBtn('sit'); render(); window.scrollTo({top:0}); return; }
+  if(d.cnlista){ pararCena(); state.cnFree=false; state.cn=null; state.kit=null; state.mode='sit'; setModeBtn('sit'); state.sitCenas=true; render(); window.scrollTo({top:0}); return; }
+  if(d.cnfechar){ pararCena(); state.cnFree=false; state.cn=null; render(); return; }
+  const C=state.cn, c=cenaAtual(); if(!C || !c) return;
+  if(d.cnplay){ if(C.falando>=0){ pararCena(); C.falando=-1; render(); return; }
+    falarCena(c.l, i=>{ C.falando=i; render(); }, ()=>{ C.falando=-1; render(); }, d.cnplay==='slow'?0.7:0.95); return; }
+  if(d.cnq!==undefined){ C.q=+d.cnq; if(C.q===c.q[2]) gain(3,'entendeu a cena'); render(); return; }
+  if(d.cnstep){ pararCena(); C.falando=-1; C.step=+d.cnstep; if(d.reset){ C.rp=0; } if(C.step===3){ C.sh=0; scMem.cnsh=''; } if(C.step===4){ C.rp=C.rp||0; cenaRpFalarA(); } render(); window.scrollTo({top:Math.max(0,(document.querySelector('.cn')||{}).offsetTop-80||0)}); return; }
+  if(d.cnline!==undefined){ pararCena(); const x=c.l[+d.cnline]; const u=[[x[0],x[1]]]; falarCena(u,null,null,d.slow?0.65:0.95); return; }
+  if(d.cnnext==='sh'){ cenaAvancarSh(); return; }
+  if(d.cnnext==='rp'){ if(typeof stopListen==='function') stopListen(); cenaAvancarRp(); return; }
+  if(d.cnshow){ if(C.rpShow){ const prox=c.l.findIndex((x,i)=>i>=C.rp && x[0]==='B'); if(prox>=0) falarCena([['B',c.l[prox][1]]],null,null,0.9); return; } C.rpShow=true; render(); return; }
+  if(d.cnsaveall){ let n=0; c.l.forEach(x=>{ if(keep(x[1], x[2], coreOf(x[1]), 'cena: '+c.t)) n++; }); save(); if(typeof renderStats==='function') renderStats(); toast(n?`${n} frases na sua revisão`:'Essas frases já estavam salvas'); return; }
+});
+
+/* ==================================================================
+   MELHORIAS — parte 2: avaliação de nível (diagnóstico) + plano
+   ================================================================== */
+const AV_ESCUTA=[
+ {l:0,en:'Hi, my name is Anna. I\'m from Canada.',o:['Oi, meu nome é Anna. Sou do Canadá.','A Anna mora no Canadá há muitos anos.','A Anna vai viajar para o Canadá.'],c:0},
+ {l:0,en:'How much is this coffee?',o:['Este café é bom?','Quanto custa este café?','Onde eu compro café?'],c:1},
+ {l:1,en:'I usually take the bus, but today I drove to work.',o:['Eu sempre vou de carro para o trabalho.','Hoje eu perdi o ônibus e faltei.','Eu costumo ir de ônibus, mas hoje fui de carro.'],c:2},
+ {l:1,en:'Could you tell me where the nearest pharmacy is?',o:['Pode me dizer onde fica a farmácia mais próxima?','Você trabalha na farmácia?','A farmácia está fechada hoje?'],c:0},
+ {l:2,en:'I\'ve been working here since 2019, and I really enjoy it.',o:['Trabalhei aqui em 2019, mas saí.','Trabalho aqui desde 2019 e gosto muito.','Vou começar a trabalhar aqui em 2019.'],c:1},
+ {l:2,en:'If it rains tomorrow, we\'ll have to cancel the picnic.',o:['Choveu, então cancelamos o piquenique.','Vai ter piquenique mesmo com chuva.','Se chover amanhã, vamos ter que cancelar o piquenique.'],c:2},
+ {l:3,en:'Had I known about the traffic, I would have left earlier.',o:['Se eu soubesse do trânsito, teria saído mais cedo.','Eu sabia do trânsito e saí cedo.','O trânsito me fez chegar cedo.'],c:0},
+ {l:4,en:'The proposal was turned down, not because it lacked merit, but because of budget constraints.',o:['A proposta foi aceita porque era muito boa.','A proposta foi recusada por ser fraca.','A proposta foi recusada por falta de orçamento, não por falta de qualidade.'],c:2}
+];
+const AV_VOCAB=[
+ {b:0,w:'house',pt:'casa'},{b:0,w:'always',pt:'sempre'},{b:0,w:'buy',pt:'comprar'},
+ {b:1,w:'borrow',pt:'pegar emprestado'},{b:1,w:'neighbor',pt:'vizinho'},{b:1,w:'weather',pt:'clima, tempo'},
+ {b:2,w:'achieve',pt:'alcançar, conquistar'},{b:2,w:'reliable',pt:'confiável'},{b:2,w:'shortage',pt:'falta, escassez'},
+ {b:3,w:'thorough',pt:'minucioso, completo'},{b:3,w:'hindsight',pt:'visão depois do fato'},{b:3,w:'cumbersome',pt:'pesado, trabalhoso'}
+];
+const AV_VOC_EXTRA=['janela','devagar','vender','barulho','empresa','lembrar','cansado','perigoso','esquecer','quebrado','orgulhoso','ameaça','escolha','ferramenta'];
+const AV_ESTR=[
+ {l:0,f:'She ___ a teacher.',o:['is','are','am'],c:0},
+ {l:0,f:'___ you like coffee?',o:['Does','Do','Are'],c:1},
+ {l:1,f:'Yesterday I ___ to the cinema.',o:['go','gone','went'],c:2},
+ {l:1,f:'There ___ a lot of people at the party last night.',o:['were','was','is'],c:0},
+ {l:2,f:'I\'ve lived here ___ five years.',o:['since','for','during'],c:1},
+ {l:2,f:'If I ___ more time, I would travel more.',o:['had','have','will have'],c:0},
+ {l:3,f:'By the time we arrived, the movie ___.',o:['started','has started','had already started'],c:2},
+ {l:3,f:'I wish I ___ harder when I was in school.',o:['had studied','studied','would study'],c:0},
+ {l:4,f:'Not only ___ late, but he also forgot the documents.',o:['he arrived','did he arrive','he did arrive'],c:1},
+ {l:4,f:'It\'s high time we ___ a decision.',o:['make','will make','made'],c:2}
+];
+const AV_FALA=['Hello, nice to meet you.','I usually work from nine to five.','I\'ve been trying to improve my English.'];
+const AV_NOME=['Escuta','Vocabulário','Estruturas','Fala'];
+
+function avNovo(curta){
+  const voc=AV_VOCAB.map(v=>{ const outros=shuffle([...AV_VOCAB.filter(x=>x!==v).map(x=>x.pt), ...AV_VOC_EXTRA]).slice(0,3); return Object.assign({}, v, {o:shuffle([v.pt,...outros])}); });
+  state.av={ curta:!!curta, bloco: 0, i:0, seq:0, res:{esc:[],voc:[],estr:[],fala:[]}, voc, fim:false, goal:(state.profile&&state.profile.goal)||'B2', ritmo:(state.profile&&state.profile.ritmo)||'trinta' };
+  if(curta) state.av.blocos=[0,2]; else state.av.blocos=SRec?[0,1,2,3]:[0,1,2];
+}
+function avBloco(){ const A=state.av; return A.blocos[A.bloco]; }
+function avNivelAdapt(list, res){ let best=-1; res.forEach((ok,i)=>{ if(ok) best=Math.max(best, list[i].l); }); return Math.max(0,best); }
+function avResultado(){
+  const A=state.av, R=A.res;
+  const esc=avNivelAdapt(AV_ESCUTA, R.esc), estr=avNivelAdapt(AV_ESTR, R.estr);
+  let voc=null; if(R.voc.length){ voc=0; for(let b=0;b<4;b++){ const ok=A.voc.filter((v,i)=>v.b===b && R.voc[i]).length; if(ok>=2) voc=b+1; else break; } voc=Math.min(4,voc); }
+  const partes=[esc,estr].concat(voc===null?[]:[voc]); const media=partes.reduce((a,b)=>a+b,0)/partes.length;
+  const nivel=Math.max(0,Math.min(4,Math.round(media)));
+  const fn=R.fala.filter(x=>typeof x==='number'); const fala=fn.length ? fn.reduce((a,b)=>a+b,0)/fn.length : null;
+  const blocos=[{n:'Escuta',v:esc},{n:'Estruturas',v:estr}].concat(voc===null?[]:[{n:'Vocabulário',v:voc}]);
+  const fortes=blocos.filter(b=>b.v>nivel).map(b=>b.n), fracos=blocos.filter(b=>b.v<nivel).map(b=>b.n);
+  if(fala!==null){ if(fala>=0.8) fortes.push('Pronúncia'); else if(fala<0.6) fracos.push('Pronúncia'); }
+  return { nivel:LVLS[nivel], media, esc, estr, voc, fala, fortes, fracos };
+}
+function avAplicar(r){
+  const A=state.av, li=lvlIdx(r.nivel), prev=li>0?CUM[LVLS[li-1]]:0;
+  const frac=r.media-Math.floor(r.media); const base=prev+(frac>0.3&&frac<0.5?(CUM[r.nivel]-prev)/2:0);
+  let goal=A.goal; if(lvlIdx(goal)<=li) goal=LVLS[Math.min(4,li+1)];
+  const old=state.profile;
+  state.profile={ level:r.nivel, goal, ritmo:A.ritmo, base: old && A.curta ? Math.max(old.base||0, base) : base, minAtPlace:totalMin(), answers:[], at:today(), diag:{esc:r.esc,estr:r.estr,voc:r.voc,fala:r.fala,fortes:r.fortes,fracos:r.fracos,d:today()} };
+  if(r.nivel==='A1' && !state.game.ttsVel) state.game.ttsVel=0.85;
+  state.triLvl=null; state.placing=false; state.place=null; state.av=null; state.open=null;
+  logEvent('place', r.nivel); save();
+  if(typeof cloudEvent==='function') cloudEvent('nivel', old ? `Avaliação: ${old.level} → ${r.nivel}` : `Avaliação de nível: ${r.nivel}`, 0);
+  if(typeof syncNow==='function') try{ syncNow(); }catch(e){}
+}
+function avHTML(){
+  if(!state.av) avNovo(false);
+  const A=state.av;
+  if(A.fim) return avPlanoHTML();
+  const b=avBloco(), nb=A.blocos.length, pos=A.bloco+1;
+  const topo=`<p class="eyebrow">${A.curta?'Reavaliação rápida · 3 min':state.profile?'Refazer a avaliação':'Avaliação de nível · 5 a 8 min'}</p>
+    <div class="av__bar">${A.blocos.map((x,i)=>`<span class="${i<A.bloco?'ok':i===A.bloco?'on':''}">${AV_NOME[x]}</span>`).join('')}</div>`;
+  let corpo='';
+  if(b===0){ const it=AV_ESCUTA[A.i];
+    corpo=`<h2 class="kit__title">Escuta</h2><p class="kit__brief">Ouça a frase (pode ouvir de novo) e escolha o que ela quer dizer.</p>
+      <div class="acts acts--bare" style="justify-content:center;margin:18px 0"><button class="cv__play" data-avplay="1" aria-label="Ouvir">🔊</button><button class="act" data-avplay="slow">🐢 Devagar</button></div>
+      <div class="cn__ops">${it.o.map((o,i)=>`<button class="cn__op" data-avans="${i}">${esc(o)}</button>`).join('')}</div>`;
+    if(!A.tocou){ A.tocou=true; setTimeout(()=>say(it.en,0.9,null),400); }
+  } else if(b===1){ const it=A.voc[A.i];
+    corpo=`<h2 class="kit__title">Vocabulário</h2><p class="kit__brief">O que esta palavra quer dizer? Se não souber, escolha “Não sei”: chutar só atrapalha o resultado.</p>
+      <p class="av__word">${esc(it.w)} <button class="mini" data-sayraw="${esc(it.w)}">▶</button></p>
+      <div class="cn__ops">${it.o.map((o,i)=>`<button class="cn__op" data-avans="${i}">${esc(o)}</button>`).join('')}<button class="cn__op cn__op--nao" data-avans="-1">Não sei</button></div>`;
+  } else if(b===2){ const it=AV_ESTR[A.i];
+    corpo=`<h2 class="kit__title">Estruturas</h2><p class="kit__brief">Complete a frase. As perguntas ficam mais difíceis a cada acerto.</p>
+      <p class="av__frase">${esc(it.f).replace('___','<span class="gp__b gp__b--cur">_____</span>')}</p>
+      <div class="cn__ops">${it.o.map((o,i)=>`<button class="cn__op" data-avans="${i}">${esc(o)}</button>`).join('')}<button class="cn__op cn__op--nao" data-avans="-1">Não sei</button></div>`;
+  } else { const f=AV_FALA[A.i];
+    corpo=`<h2 class="kit__title">Fala</h2><p class="kit__brief">Ouça e repita a frase no microfone. Serve para estimar a sua pronúncia, não reprova ninguém.</p>
+      <p class="av__frase">${esc(f)} <button class="mini" data-sayraw="${esc(f)}">▶</button></p>
+      <div class="acts acts--bare"><button class="act act--main" data-listen="avfala" data-target="${esc(f)}" data-pass="0.01" data-cum="1">🎤 Falar</button><button class="act" data-avpula="1">Pular</button></div>${listenOut('avfala')}`;
+  }
+  return `<section class="kit av">${topo}${corpo}
+    <div class="kit__foot">${!state.profile?'<button class="act" data-avmanual="1">Prefiro marcar o que sei fazer</button>':'<button class="act" data-avsair="1">Cancelar</button>'}</div></section>`;
+}
+function avResponder(ok){
+  const A=state.av, b=avBloco();
+  const key=['esc','voc','estr','fala'][b], lista=[AV_ESCUTA,A.voc,AV_ESTR,AV_FALA][b];
+  A.res[key][A.i]=ok; A.seq = ok ? 0 : A.seq+1; A.i++; A.tocou=false;
+  const adapt=(b===0||b===2);
+  if(A.i>=lista.length || (adapt && A.seq>=2)){ A.bloco++; A.i=0; A.seq=0; if(A.bloco>=A.blocos.length) A.fim=true; }
+  render(); window.scrollTo({top:0});
+}
+function avPlanoHTML(){
+  const A=state.av, r=A.r||(A.r=avResultado()), L=r.nivel, T=TRACKS[curTrack()];
+  const kits=KITS.filter(k=>T.kits.includes(k.id) && k.lvl===trackLvl(L)).slice(0,3);
+  const prim=(L==='A1'?A1_PATS:PATTERNS.filter(p=>p.lvl===trackLvl(L) && T.pats.includes(p.id)))[0];
+  const ms=MISSIONS.filter(m=>m.r.includes(RITMOS[A.ritmo].k) && !m.weekend);
+  const old=state.profile && state.profile.level;
+  return `<section class="kit av">
+    <p class="eyebrow">Resultado da avaliação</p>
+    <h2 class="kit__title">Seu nível: ${L} · ${LVL_NAME[L]}</h2>
+    ${old && old!==L?`<p class="msg">Antes você estava no ${old}. ${lvlIdx(L)>lvlIdx(old)?'Você subiu! 🎉':'Vamos reforçar a base antes de seguir.'}</p>`:''}
+    <div class="av__res">
+      <div><b>💪 Pontos fortes</b><p>${r.fortes.length?esc(r.fortes.join(', ')):'Equilibrado: nenhum ponto muito acima dos outros.'}</p></div>
+      <div><b>🎯 Para treinar mais</b><p>${r.fracos.length?esc(r.fracos.join(', ')):'Nada muito abaixo: siga a rotina normal.'}</p></div>
+    </div>
+    <div class="av__plan">
+      <p class="block__l">Seu plano</p>
+      <ul>
+        <li>🗺️ <b>Trilha começa no ${L}</b>${prim?`: primeira lição “${esc(prim.en)}”.`:'.'}</li>
+        ${kits.length?`<li>💬 <b>Situações para você:</b> ${kits.map(k=>esc(k.title)).join(', ')}.</li>`:''}
+        <li>🎬 <b>Cena do dia</b> de nível ${L==='A1'?'A1':trackLvl(L)}: uma conversa curta da vida real por dia.</li>
+        ${r.fracos.includes('Escuta')?'<li>🎧 Sua escuta está abaixo do resto: faça a Cena do dia sempre começando sem legenda.</li>':''}
+        ${r.fracos.includes('Pronúncia')?'<li>🗣️ Pronúncia: use o “Repetir junto” das cenas e a Frase cantada do dia.</li>':''}
+        ${r.fracos.includes('Estruturas')?'<li>🧩 Estruturas: priorize a lição da Trilha e a Fábrica de frases.</li>':''}
+      </ul>
+      <p class="block__l" style="margin-top:14px">Quanto tempo por dia</p>
+      <div class="chips" style="margin:0">${Object.keys(RITMOS).map(k=>`<button class="chip" data-avritmo="${k}" aria-pressed="${A.ritmo===k}">${RITMOS[k].n==='30 min'?'30 min (recomendado)':RITMOS[k].n+' · '+ritmoMin(k)+' min'}</button>`).join('')}</div>
+      <p class="sc__l" style="margin-top:8px">Missões: ${ms.map(m=>esc(m.t)).join(' · ')}</p>
+      <p class="block__l" style="margin-top:14px">Meta</p>
+      <div class="chips" style="margin:0">${['A2','B1','B2','C1'].filter(g=>lvlIdx(g)>lvlIdx(L)).map(g=>`<button class="chip" data-avgoal="${g}" aria-pressed="${A.goal===g}">${g} · ${LVL_NAME[g]}</button>`).join('')}</div>
+    </div>
+    <div class="kit__foot"><button class="act act--main" data-avok="1">Começar com esse plano →</button></div>
+    <p class="sc__l">A cada 30 dias o app pede uma reavaliação rápida de 3 minutos para ajustar o nível com base no que você realmente acerta.</p>
+  </section>`;
+}
+/* troca o teste antigo pela avaliação */
+const _placeHTMLav=placeHTML;
+placeHTML=function(){ if(state.placeManual) return _placeHTMLav(); return avHTML(); };
+const _computePlaceAv=computePlace;
+computePlace=function(){ _computePlaceAv(); state.placeManual=false; };
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-avplay],[data-avans],[data-avpula],[data-avmanual],[data-avsair],[data-avritmo],[data-avgoal],[data-avok],[data-replace],[data-reaval]'); if(!t) return; const d=t.dataset;
+  if(d.replace){ state.av=null; state.placeManual=false; return; }
+  if(d.reaval){ e.stopImmediatePropagation(); avNovo(true); state.placing=true; state.mode='hoje'; setModeBtn('hoje'); render(); window.scrollTo({top:0}); return; }
+  const A=state.av; if(!A) return;
+  if(d.avplay){ say(AV_ESCUTA[A.i].en, d.avplay==='slow'?0.65:0.9, null); return; }
+  if(d.avans!==undefined){ const b=avBloco(), v=+d.avans; let ok=false;
+    if(b===0) ok=v===AV_ESCUTA[A.i].c; else if(b===1) ok=v>=0 && A.voc[A.i].o[v]===A.voc[A.i].pt; else if(b===2) ok=v===AV_ESTR[A.i].c;
+    avResponder(ok); return; }
+  if(d.avpula){ avResponder(null); return; }
+  if(d.avmanual){ state.placeManual=true; state.av=null; render(); return; }
+  if(d.avsair){ state.av=null; state.placing=false; render(); return; }
+  if(d.avritmo){ A.ritmo=d.avritmo; render(); return; }
+  if(d.avgoal){ A.goal=d.avgoal; render(); return; }
+  if(d.avok){ avAplicar(A.r||avResultado()); render(); window.scrollTo({top:0}); toast('Plano montado! Bom estudo.'); return; }
+}, true);
+const _passAv=window.onSpeakPassApp;
+window.onSpeakPassApp=function(key, score, target){ if(_passAv) _passAv(key, score, target);
+  if(key==='avfala' && state.av && avBloco()===3){ const at=state.av.i; setTimeout(()=>{ if(state.av && state.av.i===at && avBloco()===3){ scMem.avfala=''; avResponder(score); } }, 1500); } };
+/* lembrete de reavaliação a cada 30 dias */
+const _hojeHTMLav=hojeHTML;
+hojeHTML=function(){
+  const h=_hojeHTMLav(); const p=state.profile; if(state.open || !p || !p.at) return h;
+  const dias=Math.floor((new Date(today())-new Date(p.at))/86400000);
+  if(dias<30 || dayRec().reavNao) return h;
+  return h.replace('<div class="unitbar">', `<div class="cvtease"><span>📊</span><span><b>Reavaliação do mês</b><small>Faz ${dias} dias desde a última avaliação. 3 minutos para ver se você já subiu de nível.</small></span>
+    <div class="cvtease__a"><button class="act act--main" data-reaval="1">Fazer agora</button><button class="act" data-reavnao="1">Depois</button></div></div><div class="unitbar">`);
+};
+document.addEventListener('click', e=>{ if(e.target.closest('[data-reavnao]')){ dayRec().reavNao=true; save(); render(); } });
+
+/* ==================================================================
+   MELHORIAS — parte 3: revisão desde o dia 1, busca, vocabulário, ajustes
+   ================================================================== */
+/* ---------- semente: 20 frases essenciais do objetivo ---------- */
+function semearFrases(){
+  const G=state.game; if(!state.profile) return;
+  const t=curTrack(); G.seeded=G.seeded||{}; if(G.seeded[t]) return;
+  const T=TRACKS[t], L=curLvl(), LL=L==='A1'?'A1':trackLvl(L);
+  const pool=[];
+  T.pats.map(id=>PATTERNS.find(p=>p.id===id)).filter(p=>p && p.lvl===LL).forEach(p=>p.slots.slice(0,2).forEach(s=>pool.push([fill(p.en,s.en), fill(p.pt,s.pt)])));
+  T.kits.map(id=>KITS.find(k=>k.id===id)).filter(k=>k && lvlIdx(k.lvl)<=Math.max(1,lvlIdx(LL))).forEach(k=>k.steps.forEach(s=>s.lines.slice(0,1).forEach(x=>pool.push([x.en,x.pt]))));
+  let n=0;
+  for(const [en,pt] of pool){ if(n>=20) break; if(keep(en, pt, coreOf(en), 'essencial: '+T.n)){ const p=state.phrases[0]; p.due = n<10 ? today() : addDays(1); n++; } }
+  G.seeded[t]=today(); save();
+  if(n) setTimeout(()=>toast(`${n} frases essenciais de ${T.n.toLowerCase()} já estão na sua revisão`), 1200);
+}
+/* ---------- frase ouvida num kit entra na revisão ---------- */
+document.addEventListener('click', e=>{
+  const b=e.target.closest('[data-sayraw]'); if(!b || b.closest('.wpop,.vlist,.vflash')) return;
+  const k = (state.mode==='sit' && state.kit) ? KITS.find(x=>x.id===state.kit) : (state.mode==='tri' && state.triKit) ? KITS.find(x=>x.id===state.triKit) : null;
+  if(!k) return; const en=b.dataset.sayraw;
+  const line=k.steps.flatMap(s=>s.lines).find(x=>x.en===en) || (k.hear||[]).find(x=>x.en===en);
+  if(!line || isSaved(en)) return;
+  keep(en, line.pt, line.core||coreOf(en), 'ouvida no kit: '+k.title); save();
+  if(!state.game.kitAutoAviso){ state.game.kitAutoAviso=1; toast('Toda frase que você ouvir num kit vai para a sua revisão'); }
+  const m=b.closest('.row'); const mb=m&&m.querySelector('[data-keep]'); if(mb){ mb.classList.add('mini--on'); mb.textContent='✓'; }
+}, true);
+/* revisão vazia: atalho para os kits */
+const _reviewHTMLsem=reviewHTML;
+reviewHTML=function(ctx){
+  const h=_reviewHTMLsem(ctx);
+  return h.replace('<button class="btn btn--ghost" data-gomode="tri">Abrir a trilha</button>', '<button class="btn btn--ghost" data-gosit="1">Abrir um kit de Situações</button> <button class="btn btn--ghost" data-gomode="tri">Abrir a trilha</button>')
+    .replace(/(Revisar 10 adiantadas<\/button>)/, '$1<button class="act" data-gosit="1">Abrir um kit para gerar revisões</button>');
+};
+document.addEventListener('click', e=>{ if(e.target.closest('[data-gosit]')){ state.mode='sit'; state.kit=null; setModeBtn('sit'); render(); window.scrollTo({top:0}); } });
+
+/* ---------- Situações: busca + cenas ---------- */
+function nrm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
+function kitBate(k, q){
+  if(!q) return true; const hay=nrm([k.title,k.brief,k.tag, ...k.steps.flatMap(s=>s.lines.flatMap(x=>[x.en,x.pt]))].join(' '));
+  return nrm(q).split(' ').every(w=>hay.includes(w));
+}
+function kitsListaHTML(){
+  const q=state.sitQ||'', base = state.tag==='todos' ? KITS : KITS.filter(k=>k.tag===state.tag);
+  const list=base.filter(k=>kitBate(k,q));
+  const cenas=CENAS.filter(c=>!q || nrm([c.t,...c.l.flatMap(x=>[x[1],x[2]])].join(' ')).includes(nrm(q)));
+  return `${cenas.length?`<p class="block__l" style="margin-top:6px">🎬 Cenas curtas da vida real</p><div class="cn__grid">${cenas.map(c=>`<button class="cn__card" data-cnopen="${c.id}"><span>${c.ic}</span><b>${esc(c.t)}</b><small>${c.lvl}${(state.game.cenas||{})[c.id]?' · ✓ feita':''}</small></button>`).join('')}</div>`:''}
+    <p class="block__l" style="margin-top:14px">💬 Kits de frases${q?` · ${list.length} encontrado${list.length===1?'':'s'}`:''}</p>
+    ${list.length?`<div class="list">${list.map(k=>`<article class="card">
+      <p class="card__source">${esc(k.tag)} · ${esc(k.lvl||'')}</p>
+      <p class="card__text">${esc(k.title)}</p>
+      <p class="card__note">${esc(k.brief.split('.')[0])}.</p>
+      <div class="acts"><button class="act act--main" data-openkit="${k.id}">Abrir kit · ${k.steps.reduce((a,s)=>a+s.lines.length,0)+(k.hear?k.hear.length:0)} frases</button></div></article>`).join('')}</div>`
+      :`<div class="empty" style="margin:0"><h2>Nada encontrado</h2><p>Tente outra palavra, em português ou em inglês: “hotel”, “reunião”, “conta”, “airport”.</p></div>`}`;
+}
+renderKits=function(){
+  if(state.cnFree && state.cn){ const c=cenaAtual();
+    view.innerHTML=lessonShell({ close:'data-cnfechar="1"', prog:(state.cn.step-1)/4, right:c.lvl, kick:'🎬 Cena', title:esc(c.t), body:cenaBody(), foot:'' }); return; }
+  const tags=['todos', ...Array.from(new Set(KITS.map(k=>k.tag)))];
+  view.innerHTML=`<div class="sbusca"><span>🔎</span><input class="field" id="sit-q" placeholder="Buscar: hotel, reunião, conta, aeroporto, airport…" value="${esc(state.sitQ||'')}" autocomplete="off" enterkeyhint="search"></div>
+    <div class="chips">${tags.map(t=>`<button class="chip" data-tag="${esc(t)}" aria-pressed="${state.tag===t}">${esc(t)}</button>`).join('')}</div>
+    <div id="sit-list">${kitsListaHTML()}</div>`;
+  view.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{ state.tag=b.dataset.tag; renderKits(); });
+  const i=document.getElementById('sit-q');
+  i.addEventListener('input', ()=>{ state.sitQ=i.value; document.getElementById('sit-list').innerHTML=kitsListaHTML(); });
+};
+
+/* ---------- Vocabulário ---------- */
+const EN_STOP=new Set('the a an and or but to of in on at for with from by is are am was were be been it its this that these those i you he she we they me my your his her our their them us do does did have has had not no yes can could would will just so very too also there here what when where who how why which if then than as about up out into over all any some more most get got go going one two'.split(' '));
+function vocDB(){ return state.game.vocab||(state.game.vocab={}); }
+function vocPalavras(){
+  const V=vocDB(), m={};
+  state.phrases.forEach(p=>{ toks(p.text).forEach(w=>{ w=w.replace(/^'+|'+$/g,''); if(w.length<3 || EN_STOP.has(w) || /\d/.test(w) || w.includes("'")) return;
+    (m[w]=m[w]||{w,n:0,ex:p}).n++; }); });
+  Object.keys(V).forEach(w=>{ if(!m[w]) m[w]={w,n:0,ex:null}; });
+  return Object.values(m).sort((a,b)=>(V[b.w]&&V[b.w].salva?1:0)-(V[a.w]&&V[a.w].salva?1:0) || b.n-a.n || a.w.localeCompare(b.w));
+}
+async function traduzPalavra(w){
+  const V=vocDB(); if(V[w] && V[w].pt) return V[w].pt;
+  const url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(w)}&langpair=en|pt-BR`;
+  const j=await (await withTimeout(fetch(url),8000)).json();
+  let pt=j && j.responseData && j.responseData.translatedText; if(!pt || /MYMEMORY|INVALID|LIMIT/i.test(pt)) throw new Error('sem tradução');
+  pt=pt.toLowerCase().replace(/[.!]+$/,''); V[w]=Object.assign(V[w]||{}, {pt}); save(); return pt;
+}
+let vocFila=false;
+async function vocAutoTraduz(){
+  if(vocFila) return; vocFila=true;
+  const V=vocDB(); const falta=vocPalavras().filter(x=>!(V[x.w]&&V[x.w].pt)).slice(0,12);
+  for(const x of falta){ try{ await traduzPalavra(x.w); const el=document.querySelector(`[data-vocpt="${CSS.escape(x.w)}"]`); if(el) el.textContent=V[x.w].pt; }catch(e){ break; } await new Promise(r=>setTimeout(r,250)); }
+  vocFila=false;
+}
+function vocHTML(){
+  const V=vocDB(), lista=vocPalavras();
+  if(state.vocCard){ const C=state.vocCard, w=C.lista[C.i]; if(!w){ state.vocCard=null; return vocHTML(); }
+    const it=lista.find(x=>x.w===w)||{w}, ex=it.ex;
+    return `<section class="hist"><h2 class="hist__t">Flashcards de palavras</h2><p class="hist__d">${C.i+1} de ${C.lista.length}. Tente lembrar o significado antes de virar.</p>
+      <div class="vflash" data-vflip="1"><p class="vflash__w">${esc(w)}</p>${C.virado?`<p class="vflash__pt">${esc((V[w]&&V[w].pt)||'…')}</p>${ex?`<p class="vflash__ex">${markedHTML(ex.text)}<br><small>${esc(ex.source||'')}</small></p>`:''}`:'<p class="sc__l">toque para virar</p>'}</div>
+      <div class="acts acts--bare" style="justify-content:center"><button class="act" data-sayraw="${esc(w)}">▶ Ouvir</button>${C.virado?`<button class="act" data-vnext="0">Errei</button><button class="act act--main" data-vnext="1">Acertei</button>`:''}<button class="act" data-vsair="1">Sair</button></div></section>`; }
+  setTimeout(vocAutoTraduz, 300);
+  const salvas=lista.filter(x=>V[x.w]&&V[x.w].salva).length;
+  return `<section class="hist"><h2 class="hist__t">📖 Vocabulário</h2>
+    <p class="hist__d">As palavras das frases que você estuda aparecem aqui sozinhas. Toque em qualquer palavra em inglês no app para ver o significado e salvar.</p>
+    <div class="acts acts--bare"><button class="act act--main" data-vcards="1" ${lista.length?'':'disabled'}>🃏 Treinar com flashcards</button>${salvas?`<span class="sc__l">${salvas} salva${salvas>1?'s':''} por você</span>`:''}</div>
+    ${lista.length?`<div class="vlist">${lista.slice(0,200).map(x=>`<div class="vrow ${V[x.w]&&V[x.w].salva?'vrow--s':''}">
+      <button class="row__play" data-sayraw="${esc(x.w)}" aria-label="Ouvir">▶</button>
+      <div class="vrow__b"><b>${esc(x.w)}</b> <span class="vrow__pt" data-vocpt="${esc(x.w)}">${esc((V[x.w]&&V[x.w].pt)||'')}</span>
+        ${x.ex?`<small class="vc__ctx">${esc(x.ex.text)}</small>`:''}</div>
+      <button class="mini ${V[x.w]&&V[x.w].salva?'mini--on':''}" data-vsalva="${esc(x.w)}" title="Salvar palavra">${V[x.w]&&V[x.w].salva?'★':'☆'}</button></div>`).join('')}</div>`
+    :`<div class="empty" style="margin:0"><h2>Ainda sem palavras</h2><p>Salve frases ou abra um kit de Situações e as palavras aparecem aqui.</p></div>`}</section>`;
+}
+(function(){ const nav=document.querySelector('.nav__sec'), ref=document.getElementById('m-col');
+  if(nav && ref){ const b=document.createElement('button'); b.id='m-voc'; b.setAttribute('aria-pressed','false'); b.innerHTML='<span class="ni">📖</span><span class="nl">Vocabulário</span>'; ref.after(b);
+    b.onclick=()=>{ state.mode='voc'; state.vocCard=null; MODE_BTNS.forEach(id=>document.getElementById(id).setAttribute('aria-pressed','false')); render(); window.scrollTo({top:0}); }; } })();
+const _renderVoc=render;
+render=function(){
+  const vb=document.getElementById('m-voc'); if(vb) vb.setAttribute('aria-pressed', state.mode==='voc'?'true':'false');
+  if(state.mode==='voc'){ renderBrand(); renderStats(); renderLogoPick(); composeEl.innerHTML=''; document.getElementById('filt').style.display='none'; document.body.dataset.mode='voc'; view.innerHTML=vocHTML(); return; }
+  if(state.profile && !(state.game.seeded||{})[curTrack()]) semearFrases();
+  _renderVoc();
+};
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-vsalva],[data-vcards],[data-vflip],[data-vnext],[data-vsair]'); if(!t) return; const d=t.dataset, V=vocDB();
+  if(d.vsalva){ const w=d.vsalva; V[w]=Object.assign(V[w]||{}, {salva:!(V[w]&&V[w].salva)}); save(); render(); return; }
+  if(d.vcards){ const l=vocPalavras(); const s=l.filter(x=>V[x.w]&&V[x.w].salva).map(x=>x.w); const pool=(s.length>=5?s:l.map(x=>x.w)).slice(0,60);
+    state.vocCard={ lista:shuffle(pool).slice(0,15), i:0, virado:false }; render(); return; }
+  const C=state.vocCard; if(!C) return;
+  if(d.vflip){ C.virado=true; const w=C.lista[C.i]; if(!(V[w]&&V[w].pt)) traduzPalavra(w).then(()=>render()).catch(()=>{}); render(); return; }
+  if(d.vnext){ if(d.vnext==='1') gain(1,'palavra'); C.i++; C.virado=false; render(); return; }
+  if(d.vsair){ state.vocCard=null; render(); return; }
+});
+/* toque numa palavra em inglês: tradução rápida */
+function palavraNoPonto(x,y,alvo){
+  let node, off;
+  if(document.caretRangeFromPoint){ const r=document.caretRangeFromPoint(x,y); if(!r) return null; node=r.startContainer; off=r.startOffset; }
+  else if(document.caretPositionFromPoint){ const p=document.caretPositionFromPoint(x,y); if(!p) return null; node=p.offsetNode; off=p.offset; }
+  if(!node || node.nodeType!==3) return null;
+  let s=node.textContent;
+  if(alvo && alvo.contains(node)){ const rg=document.createRange(); rg.setStart(alvo,0); rg.setEnd(node,off); off=rg.toString().length; s=alvo.textContent; }
+  let a=off, b=off; while(a>0 && /[A-Za-z']/.test(s[a-1])) a--; while(b<s.length && /[A-Za-z']/.test(s[b])) b++;
+  const w=s.slice(a,b).replace(/^'+|'+$/g,'').toLowerCase(); return w.length>=2 ? w : null;
+}
+function fecharPop(){ document.querySelectorAll('.wpop').forEach(x=>x.remove()); }
+document.addEventListener('click', async e=>{
+  if(e.target.closest('.wpop')){ const b=e.target.closest('[data-wpsalva]'); if(b){ const V=vocDB(), w=b.dataset.wpsalva; V[w]=Object.assign(V[w]||{}, {salva:true}); save(); b.textContent='★ Salva'; b.disabled=true; toast('Palavra salva no Vocabulário'); } return; }
+  fecharPop();
+  const alvo=e.target.closest('.row__en, .card__text, .cn__en, .mcard__en, .vc__ctx, .vflash__ex'); if(!alvo || e.target.closest('button,a,input')) return;
+  const w=palavraNoPonto(e.clientX, e.clientY, alvo); if(!w || EN_STOP.has(w) && w.length<3) return;
+  const pop=document.createElement('div'); pop.className='wpop'; const V=vocDB();
+  pop.innerHTML=`<b>${esc(w)}</b> <button class="mini" data-sayraw="${esc(w)}">▶</button><p class="wpop__pt">${esc((V[w]&&V[w].pt)||'traduzindo…')}</p>
+    <button class="mini" data-wpsalva="${esc(w)}" ${V[w]&&V[w].salva?'disabled':''}>${V[w]&&V[w].salva?'★ Salva':'☆ Salvar palavra'}</button>`;
+  document.body.appendChild(pop);
+  const W=Math.min(260, window.innerWidth-24); pop.style.width=W+'px';
+  pop.style.left=Math.max(12, Math.min(window.innerWidth-W-12, e.clientX-W/2))+'px'; pop.style.top=(e.clientY+window.scrollY+18)+'px';
+  pop.querySelector('[data-sayraw]').onclick=ev=>{ ev.stopPropagation(); say(w,0.85,null); };
+  say(w,0.85,null);
+  if(!(V[w]&&V[w].pt)){ try{ const pt=await traduzPalavra(w); const el=pop.querySelector('.wpop__pt'); if(el) el.textContent=pt; }catch(err){ const el=pop.querySelector('.wpop__pt'); if(el) el.textContent='Sem internet para traduzir agora.'; } }
+});
+
+/* ---------- ajustes finos ---------- */
+/* painel Tradução / logo fecham ao navegar */
+document.getElementById('nav').addEventListener('click', e=>{ if(e.target.closest('#cfg-btn,#logo-btn')) return; if(e.target.closest('button') && (state.showCfg||state.showLogo)){ state.showCfg=false; state.showLogo=false; renderLogoPick(); } }, true);
+document.addEventListener('click', e=>{ if(e.target.closest('[data-gomode],[data-acct]') && (state.showCfg||state.showLogo)){ state.showCfg=false; state.showLogo=false; renderLogoPick(); } }, true);
+/* velocidade da voz */
+const _sayVel=say;
+say=function(text, rate, stripId){ return _sayVel(text, (rate||1)*velVoz(), stripId); };
+(function(){ const acc=document.querySelector('.nav__acc'); if(!acc) return;
+  const d=document.createElement('div'); d.className='nav__acc'; d.innerHTML=`<span class="nl">Velocidade da voz</span><div class="seg" role="group" aria-label="Velocidade da voz" id="velseg">
+    ${[[0.75,'0,75x'],[0.9,'0,9x'],[1,'1x']].map(([v,l])=>`<button data-vel="${v}" aria-pressed="false">${l}</button>`).join('')}</div>`;
+  acc.after(d); })();
+function pintaVel(){ document.querySelectorAll('[data-vel]').forEach(b=>b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.vel-velVoz())<0.06 || (velVoz()===0.85 && b.dataset.vel==='0.9')))); }
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-vel]'); if(!b) return; state.game.ttsVel=+b.dataset.vel; save(); pintaVel(); say('This is the new speed.',1,null); });
+setTimeout(pintaVel, 500);
+/* 1 dia de folga por semana sem perder a sequência (antes de gastar escudo) */
+const _applyShieldsFolga=applyShields;
+applyShields=function(){
+  const G=state.game;
+  if(G.folgaCheck!==today()){ G.folgaCheck=today();
+    const days=activeDays(), y=addDays(-1);
+    if(!days.has(y) && streakFrom(addDays(-2),days)>0 && (!G.folgaLast || G.folgaLast<=addDays(-8))){
+      G.shieldDays=G.shieldDays||{}; G.shieldDays[y]=1; G.folgaLast=y; save();
+      celebrate({ic:'😌', kicker:'Dia de folga', t:'Sua sequência continua', d:'Você tem 1 dia de folga por semana. Ontem ele foi usado e a sequência não zerou.', reward:'Os escudos ficam guardados para outro dia.'});
+    } }
+  _applyShieldsFolga();
+};
+/* dados sensíveis mascarados na conta */
+function mascEmail(e){ const [u,d]=String(e||'').split('@'); if(!d) return e; return u.slice(0,2)+'•••@'+d; }
+function mascCPF(c){ c=String(c||'').replace(/\D/g,''); return c.length===11 ? '•••.•••.'+c.slice(6,9)+'-'+c.slice(9) : (c?'•••'+c.slice(-3):''); }
+const _perfilHTMLmasc=perfilHTML;
+perfilHTML=function(){
+  let h=_perfilHTMLmasc(); const a=cloud.aluno||{}, em=cloud.user&&cloud.user.email;
+  if(!state.mostraDados){
+    if(em) h=h.replace(`<p class="kit__brief">${esc(em)}`, `<p class="kit__brief">${esc(mascEmail(em))} <button class="mini" data-mostra="1">mostrar</button>`);
+    if(a.chave_pix) h=h.replace(/<input class="field" id="pix-in"[^>]*>/, `<input class="field" id="pix-in" inputmode="numeric" value="${esc(mascCPF(a.chave_pix))}" readonly data-masc="1" autocomplete="off">`)
+      .replace('<button class="btn" data-pixsave="1">Salvar</button>', '<button class="btn" data-mostra="1">Mostrar e alterar</button>');
+  }
+  return h.replace('<button class="act" data-logout="1">', `<button class="act" data-replace="1">Refazer avaliação de nível</button><button class="act" data-lembopen="1">⏰ Lembrete diário</button><button class="act" data-logout="1">`);
+};
+document.addEventListener('click', e=>{ if(e.target.closest('[data-mostra]')){ state.mostraDados=true; render(); } });
+/* lembrete diário (com o app aberto ou em segundo plano) */
+function lembrete(){ return state.game.lembrete||(state.game.lembrete={on:false, hora:'20:00'}); }
+function abrirLembrete(){
+  document.querySelectorAll('#lsheet').forEach(x=>x.remove()); const L=lembrete();
+  const d=document.createElement('div'); d.className='zsheet2'; d.id='lsheet';
+  const perm=('Notification' in window)?Notification.permission:'indisponivel';
+  d.innerHTML=`<div class="zesheet__box" role="dialog" aria-modal="true" aria-label="Lembrete"><h3 class="tsheet__t">⏰ Lembrete diário</h3>
+    <p class="tsheet__d">Escolha o horário. Se ainda faltar missão no dia, o app avisa com a missão que está faltando.</p>
+    <div class="compose__row"><input class="field" type="time" id="lemb-h" value="${esc(L.hora)}" style="max-width:150px"><button class="btn" data-lembsave="1">${L.on?'Salvar horário':'Ativar lembrete'}</button></div>
+    ${L.on?'<button class="act" data-lembdesl="1" style="margin-top:10px">Desligar lembrete</button>':''}
+    <p class="sc__l" style="margin-top:10px">${perm==='denied'?'⚠️ As notificações estão bloqueadas no navegador. Libere nas permissões do site.':perm==='indisponivel'?'⚠️ Este navegador não mostra notificações.':'O aviso aparece quando o app está instalado ou aberto em alguma aba. Com o celular desligado ou o app fechado de vez, ele não chega.'}</p>
+    <button class="act" data-lembx="1" style="margin-top:14px;width:100%;justify-content:center">Fechar</button></div>`;
+  document.body.appendChild(d);
+}
+document.addEventListener('click', async e=>{
+  const t=e.target.closest('[data-lembopen],[data-lembsave],[data-lembdesl],[data-lembx],#lemb-nav'); if(!t) return; const L=lembrete();
+  if(t.dataset.lembopen!==undefined || t.id==='lemb-nav'){ setTimeout(abrirLembrete,0); return; }
+  if(t.dataset.lembx!==undefined){ document.querySelectorAll('#lsheet').forEach(x=>x.remove()); return; }
+  if(t.dataset.lembdesl!==undefined){ L.on=false; save(); setTimeout(abrirLembrete,0); toast('Lembrete desligado'); return; }
+  if(t.dataset.lembsave!==undefined){ L.hora=document.getElementById('lemb-h').value||'20:00';
+    if('Notification' in window && Notification.permission==='default'){ try{ await Notification.requestPermission(); }catch(err){} }
+    L.on=true; save(); setTimeout(abrirLembrete,0); toast('Lembrete às '+L.hora); }
+});
+(function(){ const tools=document.querySelector('.nav__tools'); if(tools){ const b=document.createElement('button'); b.id='lemb-nav'; b.textContent='Lembrete'; tools.prepend(b); } })();
+setInterval(async ()=>{
+  const L=state.game && state.game.lembrete; if(!L || !L.on || !state.profile) return;
+  const agora=new Date(), hm=String(agora.getHours()).padStart(2,'0')+':'+String(agora.getMinutes()).padStart(2,'0');
+  if(hm<L.hora || L.ultimo===today()) return;
+  const r=dayRec(), falta=missionsToday().filter(m=>!m.weekend && !r.done[m.id]);
+  L.ultimo=today(); save(); if(!falta.length) return;
+  const body=`Falta ${falta.length===1?'1 missão':falta.length+' missões'} hoje. Próxima: ${falta[0].t} (${mMin(falta[0])} min).`;
+  try{ if('Notification' in window && Notification.permission==='granted'){
+      const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+      if(reg) reg.showNotification('Inglês do Zeu', {body, icon:'icons/icon-192.png?v=3', tag:'lembrete'}); else new Notification('Inglês do Zeu', {body});
+    } else toast(body); }catch(err){ toast(body); }
+}, 60000);
 
 /* ---------------- início ---------------- */
 (async()=>{
