@@ -1,5 +1,5 @@
 /* Inglês do Zeu — service worker: abre rápido e funciona sem internet */
-const CACHE = 'zeu-app-v5';
+const CACHE = 'zeu-app-v9';
 const V = '?v=3';
 const SHELL = ['./', './index.html', './manifest.webmanifest'+V,
   './icons/icon-192.png'+V, './icons/icon-512.png'+V, './icons/icon-maskable-512.png'+V, './icons/apple-touch-icon.png'+V, './icons/favicon-32.png'+V];
@@ -22,6 +22,12 @@ self.addEventListener('fetch', e => {
     /* página: tenta a versão nova primeiro; sem internet, usa a guardada */
     e.respondWith(fetch(req, {cache:'no-cache'}).then(r => { const c = r.clone(); caches.open(CACHE).then(k => k.put('./index.html', c)); return r; })
       .catch(() => caches.match('./index.html')));
+    return;
+  }
+  if (url.pathname.endsWith('/cenas.json')) {
+    /* lista de cenas: versão nova primeiro, para as cenas novas aparecerem na hora */
+    e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(k => k.put('./cenas.json', c)); } return r; })
+      .catch(() => caches.match('./cenas.json')));
     return;
   }
   /* ícones, fontes e biblioteca: usa a guardada e atualiza em segundo plano */

@@ -1,0 +1,165 @@
+[
+  {
+    "id": "smalltalk-trabalho",
+    "titulo": "Small talk no trabalho",
+    "situacao": "trabalho",
+    "nivel": "A2-B1",
+    "duracao_seg": 42,
+    "icone": "☕",
+    "cenario": "escritorio",
+    "descricao": "Segunda-feira de manhã, corredor do escritório. Sarah passa com uma caneca e Mike está chegando com a mochila.",
+    "audio": "cena-smalltalk-trabalho.mp3",
+    "aluno": "Mike",
+    "personagens": {
+      "Sarah": {
+        "sexo": "f",
+        "item": "caneca"
+      },
+      "Mike": {
+        "sexo": "m",
+        "item": "mochila"
+      }
+    },
+    "falas": [
+      {
+        "personagem": "Sarah",
+        "texto": "Hey, morning! How's it going?",
+        "traducao": "Ei, bom dia! Como vão as coisas?",
+        "pronuncia": "rêi, mórnin! ráu-zit gôuin?",
+        "inicio": 3.2,
+        "fim": 5.04
+      },
+      {
+        "personagem": "Mike",
+        "texto": "Pretty good, thanks. How about you?",
+        "traducao": "Bem bem, obrigado. E você?",
+        "pronuncia": "príri gud, θénks. ráu abáut iú?",
+        "inicio": 6.04,
+        "fim": 8.17
+      },
+      {
+        "personagem": "Sarah",
+        "texto": "Can't complain. Did you do anything fun this weekend?",
+        "traducao": "Não posso reclamar. Você fez algo legal neste fim de semana?",
+        "pronuncia": "ként compléin. did-iu du éni-θin fân ðis uíkend?",
+        "inicio": 9.17,
+        "fim": 12.27
+      },
+      {
+        "personagem": "Mike",
+        "texto": "We had a family barbecue on Sunday. It was great.",
+        "traducao": "A gente fez um churrasco em família no domingo. Foi ótimo.",
+        "pronuncia": "uí réd-â fémili bárbikiu ón sândei. it uâz grêit.",
+        "inicio": 13.27,
+        "fim": 16.84
+      },
+      {
+        "personagem": "Sarah",
+        "texto": "Oh, nice! By the way, did you see that our meeting moved to ten?",
+        "traducao": "Ah, que legal! Aliás, você viu que nossa reunião mudou para as dez?",
+        "pronuncia": "ôu, náis! bai ðâ uêi, did-iu sí ðét áuâr mírin múvd tu tén?",
+        "inicio": 17.84,
+        "fim": 21.56
+      },
+      {
+        "personagem": "Mike",
+        "texto": "Yeah, I just saw the email. Thanks for the heads-up.",
+        "traducao": "Vi sim, acabei de ver o e-mail. Obrigado pelo aviso.",
+        "pronuncia": "ié, ai djâst só ði ímêil. θénks fór ðâ rédz-âp.",
+        "inicio": 22.56,
+        "fim": 25.79
+      },
+      {
+        "personagem": "Sarah",
+        "texto": "No worries. Want to grab some coffee before the meeting?",
+        "traducao": "Imagina. Quer pegar um café antes da reunião?",
+        "pronuncia": "nôu uâriz. uónt-tu gréb sâm cófi bifór ðâ mírin?",
+        "inicio": 26.79,
+        "fim": 29.84
+      },
+      {
+        "personagem": "Mike",
+        "texto": "Sounds good. Give me five minutes to drop off my bag.",
+        "traducao": "Boa ideia. Me dá cinco minutos para deixar minha mochila.",
+        "pronuncia": "sáundz gud. guiv mi fáiv mínits tu dróp-óf mai bég.",
+        "inicio": 30.84,
+        "fim": 34.66
+      },
+      {
+        "personagem": "Sarah",
+        "texto": "Perfect. I'll meet you in the kitchen.",
+        "traducao": "Perfeito. Te encontro na cozinha.",
+        "pronuncia": "pârfekt. áil mít-iu in ðâ kítchen.",
+        "inicio": 35.66,
+        "fim": 37.67
+      },
+      {
+        "personagem": "Mike",
+        "texto": "See you there.",
+        "traducao": "Até lá.",
+        "pronuncia": "sí iu ðér.",
+        "inicio": 38.67,
+        "fim": 39.66
+      }
+    ],
+    "comportamento": [
+      "“How's it going?” é cumprimento, não pergunta de verdade. A resposta esperada é curta, devolvendo com “How about you?”.",
+      "Sorriso rápido, contato visual e aceno de cabeça são o pacote padrão do cumprimento no trabalho americano.",
+      "“Did you do anything fun this weekend?” é a pergunta clássica de segunda-feira e pede resposta curta, com um detalhe só.",
+      "“By the way” muda de assunto sem soar brusco, como o nosso “aliás”.",
+      "“Thanks for the heads-up” agradece um aviso antecipado, e “No worries” é a resposta leve.",
+      "“Grab some coffee” é pegar um café rápido e informal, e “Sounds good” aceita qualquer plano sem cerimônia."
+    ],
+    "frases_salvar": [
+      {
+        "texto": "How's it going?",
+        "traducao": "Como vão as coisas?",
+        "fala": 1
+      },
+      {
+        "texto": "Can't complain.",
+        "traducao": "Não posso reclamar.",
+        "fala": 3
+      },
+      {
+        "texto": "Did you do anything fun this weekend?",
+        "traducao": "Você fez algo legal neste fim de semana?",
+        "fala": 3
+      },
+      {
+        "texto": "By the way...",
+        "traducao": "Aliás...",
+        "fala": 5
+      },
+      {
+        "texto": "Thanks for the heads-up.",
+        "traducao": "Obrigado pelo aviso.",
+        "fala": 6
+      },
+      {
+        "texto": "No worries.",
+        "traducao": "Imagina. / Sem problema.",
+        "fala": 7
+      },
+      {
+        "texto": "Want to grab some coffee?",
+        "traducao": "Quer pegar um café?",
+        "fala": 7
+      },
+      {
+        "texto": "Sounds good.",
+        "traducao": "Boa ideia. / Combinado.",
+        "fala": 8
+      }
+    ],
+    "pergunta_compreensao": {
+      "pergunta": "Para que horas a reunião mudou?",
+      "opcoes": [
+        "9h",
+        "10h",
+        "11h"
+      ],
+      "resposta": "10h"
+    }
+  }
+]
