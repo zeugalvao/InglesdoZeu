@@ -1663,7 +1663,9 @@ const store = {
   },
   async set(k,v){
     if(IN_CLAUDE){ try{ await window.storage.set(k,v); return; }catch(e){} }
-    try{ localStorage.setItem(k,v); }catch(e){ console.warn('sem espaço',e); }
+    try{ localStorage.setItem(k,v); }catch(e){ console.warn('sem espaço',e);
+      /* memória cheia: guarda o progresso sem os extras */
+      try{ const d=JSON.parse(v); if(d && d.phrases){ d.cache={}; d.sync=null; localStorage.setItem(k,JSON.stringify(d)); } }catch(e2){} }
   },
   async del(k){
     if(IN_CLAUDE){ try{ await window.storage.delete(k); return; }catch(e){} }
@@ -1854,7 +1856,7 @@ async function load(){
     state.phrases=d.phrases||[]; state.log=d.log||[]; state.logo=(d.logo && d.logo!=='ritmo' && LOGOS[d.logo])?d.logo:'ponte'; state.kit=d.kit||null;
     state.cache=d.cache||{}; state.mmEmail=d.mmEmail||'';
     state.profile=d.profile||null; state.days=d.days||{}; state.fabDone=d.fabDone||{}; state.track=d.track||null; state.tracks=d.tracks||{};
-    state.game=Object.assign(newGame(), d.game||{}); state.savedAt=d.savedAt||0;
+    state.game=Object.assign(newGame(), d.game||{}); state.savedAt=d.savedAt||0; state.pos=d.pos||null; sync.base=(d.sync&&d.sync.base)||null; sync.rev=(d.sync&&d.sync.rev)||null; sync.ready=false;
     state.phrases.forEach(p=>{ if(typeof p.stage!=='number'){ p.stage=p.known?4:0; p.due=p.known?addDays(SRS_INT[4]):today(); } });
     if(d.auto) Object.assign(state.auto, {on:d.auto.on!==false, reps:d.auto.reps||3, tail:typeof d.auto.tail==='number'?d.auto.tail:10});
     state.phrases.forEach(p=>{ const c=cleanMT(p.text);
@@ -1862,14 +1864,20 @@ async function load(){
   }catch(e){} }
 }
 let saveTimer;
-function save(){
-  clearTimeout(saveTimer);
-  saveTimer=setTimeout(()=>store.set(KEY, JSON.stringify({
+/* grava neste aparelho na hora, junto com a base da nuvem (ver SINCRONIZAÇÃO) */
+function gravarLocal(){
+  clearTimeout(saveTimer); state.savedAt=Math.max(state.savedAt||0, ultToque);
+  const d={
     phrases:state.phrases, log:state.log.slice(-800), logo:state.logo, kit:state.kit,
     cache:state.cache, mmEmail:state.mmEmail, profile:state.profile, days:state.days, fabDone:state.fabDone, track:state.track, tracks:state.tracks,
-    game:state.game, savedAt:(state.savedAt=Date.now()),
+    game:state.game, savedAt:state.savedAt, pos:state.pos||null, sync:{base:sync.base, rev:sync.rev},
     auto:{on:state.auto.on, reps:state.auto.reps, tail:state.auto.tail}
-  })).then(()=>{ if(typeof cloudSchedule==='function') cloudSchedule(); }),250);
+  };
+  return store.set(KEY, JSON.stringify(d));
+}
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{ marcarPos(); gravarLocal(); cloudSchedule(); },250);
 }
 function logEvent(kind, text){
   state.log.push({ t:Date.now(), d:today(), kind, text:String(text).slice(0,80) });
@@ -2501,7 +2509,7 @@ document.getElementById('export').onclick=()=>{
 };
 document.getElementById('wipe').onclick=async()=>{
   state.phrases=[]; state.log=[]; state.cache={}; state.kit=null; state.idx=0; state.profile=null; state.days={}; state.fabDone={}; state.rv=null; state.fab=null; state.game=newGame();
-  await store.del(KEY); render();
+  sync.base=null; sync.rev=null; sync.ready=false; state.pos=null; await store.del(KEY); render();
 };
 document.addEventListener('keydown', e=>{
   if(e.target.id==='ed-in' && e.key==='Enter'){
@@ -3546,7 +3554,7 @@ setInterval(()=>{
     return;
   }
   paintTimer(id);
-  if(++tickN%20===0) save();
+  if(++tickN%20===0) save(); else if(tickN%5===0) gravarLocal();
 }, 1000);
 
 /* ---------------- render e eventos ---------------- */
@@ -3948,19 +3956,20 @@ if(!CFG.prof) CFG.prof=NUVEM_PADRAO.prof;
 if(CFG.uid) KEY='zeu:v1:u:'+CFG.uid;
 
 function resetState(){
+  clearTimeout(saveTimer); clearTimeout(pushTimer); pushEm=0; sync.base=null; sync.rev=null; sync.ready=false; posUlt=''; posCena=null; posProva=null; state.pos=null;
   Object.assign(state, { phrases:[], log:[], profile:null, days:{}, fabDone:{}, kit:null, rv:null, fab:null, open:null,
     video:null, idx:0, place:null, placing:false, savedAt:0, game:newGame(), track:null, tracks:{} });
 }
 function snapshot(){
   return { phrases:state.phrases, log:state.log.slice(-800), logo:state.logo, kit:state.kit, profile:state.profile,
     days:state.days, fabDone:state.fabDone, track:state.track, tracks:state.tracks, game:Object.assign({}, state.game, {outbox:[]}),
-    auto:{on:state.auto.on, reps:state.auto.reps, tail:state.auto.tail}, savedAt:state.savedAt||Date.now() };
+    auto:{on:state.auto.on, reps:state.auto.reps, tail:state.auto.tail}, savedAt:state.savedAt||0, pos:state.pos||null, v:2 };
 }
 function applySnapshot(d){
   state.phrases=d.phrases||[]; state.log=d.log||[]; state.logo=(d.logo && d.logo!=='ritmo' && LOGOS[d.logo])?d.logo:'ponte'; state.kit=d.kit||null;
   state.profile=d.profile||null; state.days=d.days||{}; state.fabDone=d.fabDone||{}; state.track=d.track||null; state.tracks=d.tracks||{}; if(typeof trackApplied!=='undefined') trackApplied=null;
   const ob=state.game.outbox||[]; state.game=Object.assign(newGame(), d.game||{}); state.game.outbox=ob;
-  state.savedAt=d.savedAt||Date.now();
+  state.savedAt=d.savedAt||0; state.pos=d.pos||null; if(d.auto) Object.assign(state.auto, {on:d.auto.on!==false, reps:d.auto.reps||3, tail:typeof d.auto.tail==='number'?d.auto.tail:10});
 }
 function cloudEvent(tipo, detalhe, xp){
   if(!CFG.uid) return;
@@ -4019,11 +4028,10 @@ async function afterLogin(){
   cloud.aluno=al.data||null;
   if(cloud.aluno){ CFG.nome=cloud.aluno.nome; writeCfg(); if(!state.game.nome) state.game.nome=cloud.aluno.nome; }
   const pf=await sb.rpc('eh_professor'); cloud.prof = pf.data===true;
-  const pr=await sb.from('progresso').select('dados').eq('aluno_id',u.id).maybeSingle();
-  const remote=pr.data && pr.data.dados;
-  if(remote && (remote.savedAt||0) > (state.savedAt||0)){
-    applySnapshot(remote); toast('Progresso baixado da nuvem');
-  } else if(!remote && !state.phrases.length && !state.profile){
+  cloud.status = (cloud.aluno && cloud.aluno.ativo===false) ? 'pausado' : 'ok'; cloud.err='';
+  voltaAte=Date.now()+8000;
+  await sincronizar(true);   /* primeiro busca e junta; só depois grava */
+  if(sync.ready && !state.phrases.length && !state.profile){
     const g=await store.get('zeu:v1');
     if(g){ try{ const gd=JSON.parse(g);
       if((gd.phrases||[]).length || gd.profile){
@@ -4032,34 +4040,12 @@ async function afterLogin(){
       } }catch(e){} }
     if(!state.profile && cloud.aluno && cloud.aluno.meta) state.place={ ans:CANDO.map(()=>null), goal:cloud.aluno.meta, ritmo:'padrao' };
   }
-  cloud.status = (cloud.aluno && cloud.aluno.ativo===false) ? 'pausado' : 'ok';
-  cloud.err='';
+  if(sync.ready) rotinaDoDia();
   save();
-  await cloudPush();
 }
-let pushTimer=null;
-function cloudSchedule(){ if(!cloud.sb || !cloud.user) return; clearTimeout(pushTimer); pushTimer=setTimeout(cloudPush, 3000); }
-async function cloudPush(){
-  if(!cloud.sb || !cloud.user || cloud.status==='pausado') { paintAcct(); return; }
-  cloud.status='sincronizando'; paintAcct();
-  const uid=cloud.user.id, G=state.game;
-  try{
-    const r1=await cloud.sb.from('progresso').upsert({ aluno_id:uid, dados:snapshot(), xp:G.xp, patente:rankOf(G.xp).n,
-      nivel:state.profile?state.profile.level:null, horas:Math.round(practiceMin()/6)/10, streak:streak(),
-      frases:state.phrases.length, atualizado_em:new Date().toISOString() });
-    if(r1.error) throw r1.error;
-    if(G.outbox.length){
-      const lote=G.outbox.slice(0,50).map(e=>Object.assign({aluno_id:uid}, e));
-      const r2=await cloud.sb.from('eventos').insert(lote);
-      if(!r2.error) G.outbox.splice(0, lote.length);
-    }
-    await cloud.sb.from('alunos').update({ nivel:state.profile?state.profile.level:null, ultimo_acesso:new Date().toISOString() }).eq('id',uid);
-    cloud.status='ok'; cloud.last=Date.now(); cloud.err='';
-  }catch(e){ cloud.status='erro'; cloud.err=traduzErro(e); }
-  paintAcct();
-}
-document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden' && cloud.user){ clearTimeout(pushTimer); cloudPush(); } });
-window.addEventListener('online', ()=>{ if(CFG.url && !cloud.sb) cloudInit(); else if(cloud.user) cloudPush(); });
+/* junta as mudanças de cada 1,5 segundo numa gravação só */
+let pushTimer=null, pushEm=0;
+function cloudSchedule(){ if(!cloud.sb || !cloud.user || pushEm) return; pushEm=1; pushTimer=setTimeout(()=>{ pushEm=0; sincronizar(false); }, 1500); }
 
 /* ---------------- ações de conta ---------------- */
 function val(id){ const el=document.getElementById(id); return el ? el.value.trim() : ''; }
@@ -4074,6 +4060,7 @@ async function doLogin(){
   cloud.busy=false;
   if(error){ cloud.msg=traduzErro(error); return render(); }
   cloud.user=data.user; cloud.msg=''; await afterLogin();
+  if(abrirOndeParou()) return;
   state.mode='hoje'; setModeBtn('hoje'); render(); window.scrollTo({top:0,behavior:'smooth'});
 }
 async function doSignup(){
@@ -4363,7 +4350,7 @@ document.addEventListener('click', async e=>{
   if(d.login){ doLogin(); return; }
   if(d.signup){ doSignup(); return; }
   if(d.logout){ doLogout(); return; }
-  if(d.syncnow){ await cloudPush(); render(); return; }
+  if(d.syncnow){ gravarLocal(); await sincronizar(true); render(); return; }
   if(d.proflist){ cloud.profData=null; profLoad(); return; }
   if(d.profsee){ if(cloud.profSel && cloud.profSel.id===d.profsee){ cloud.profSel=null; render(); } else profDetail(d.profsee); return; }
   if(d.profstatus){ profStatus(d.profstatus, d.on==='1'); return; }
@@ -4395,7 +4382,7 @@ function countPlay(text){
   const k=normT(text); if(!k) return;
   const r=dayRec(); if(!r.plays) r.plays={}; r.plays[k]=(r.plays[k]||0)+1;
   const h=H(); if((h[k]||0)<3) h[k]=(h[k]||0)+1;
-  if(typeof paintEsc==='function') paintEsc(); paintPlays(); checkTasks();
+  if(typeof paintEsc==='function') paintEsc(); paintPlays(); checkTasks(); save();
 }
 const _sayApp=say;
 say=function(text, rate, stripId){ _sayApp(text, rate, stripId); countPlay(text); };
@@ -4957,7 +4944,7 @@ document.addEventListener('pointerdown', ()=>{ zeTouched=true; }, {capture:true,
 document.addEventListener('visibilitychange', ()=>{
   if(document.visibilityState==='hidden'){ zeHiddenAt=Date.now(); return; }
   /* voltou para o app depois de 1 min fora: leva para a tarefa da vez (se não estiver no meio de uma lição) */
-  if(zeHiddenAt && Date.now()-zeHiddenAt>60000 && !inLesson() && !precisaPortao() && !document.getElementById('zesheet')){
+  if(zeHiddenAt && Date.now()-zeHiddenAt>60000 && (state.mode==='hoje' || isoLocal(new Date(zeHiddenAt))!==today()) && !inLesson() && !precisaPortao() && !document.getElementById('zesheet')){
     zeAutoOpened=false; zeTouched=false; state.mode='hoje'; setModeBtn('hoje'); render();
   }
 });
@@ -7090,12 +7077,13 @@ function cenaDoDia(){
   const comecou=C && !C.livre && hoje && C.id===hoje.id && (C.viu || C.step>1);
   if(hoje && (F[hoje.id] || comecou || hoje.audio || hoje.nuvem || !nova)) return hoje;
   const nao=ok.filter(c=>!F[c.id]), base=nao.length?nao:ok;
-  const c=nova || base[dayNum()%base.length]; G.cenaHoje={d:today(), id:c.id}; return c;
+  const c=nova || base[dayNum()%base.length]; if(!(G.cenaHoje && G.cenaHoje.d===today() && !hoje && !cenasNuvemOk)) G.cenaHoje={d:today(), id:c.id}; return c;
 }
 /* ---------- cenas criadas pelo app: a função "gerar-cena" do Supabase escreve e grava a voz ---------- */
 const CENA_MOTIVO={ chave:'falta a chave GEMINI_API_KEY no Supabase, ou ela está errada.', cota:'o Gemini recusou por falta de saldo ou limite de uso. Confira em aistudio.google.com, em Billing.', limite_dia:'o limite de cenas novas de hoje foi atingido.',
   inativo:'esta conta não está ativa como aluno, por isso não recebe cenas novas.', sem_licao:'as lições do banco não batem com o objetivo desta conta. Confira se rodou todos os arquivos .sql.', login:'a sessão expirou. Saia e entre de novo.', limite_aluno:'esta conta já pediu as cenas novas de hoje.',
   instalar:'a função gerar-cena ainda não foi instalada no Supabase.', banco:'falta rodar o banco-cenas-ia.sql no Supabase.', ia:'a IA não conseguiu criar a cena desta vez.', erro:'a função gerar-cena deu erro. Veja em Edge Functions → gerar-cena → Logs.' };
+let cenasNuvemOk=false;
 let cenaPedindo=false, cenaIaErro='';
 function cenaGuardar(c){
   if(!c || cenaProblemas(c).length) return false;
@@ -7149,7 +7137,8 @@ async function cenaBaixar(audio){
   return cenaDescomprime(await r.data.arrayBuffer());
 }
 const _carregarMesCena=carregarMes;
-carregarMes=async function(){ await _carregarMesCena(); await cenasDaNuvem(); render(); pedirCena(); };
+carregarMes=async function(){ await _carregarMesCena(); await cenasDaNuvem(); if(!cloud.sb || !cloud.user) return; cenasNuvemOk=true; posCenaVolta();
+  if(ocupado()) faltaRender=true; else render(); pedirCena(); posProvaVolta(); };
 document.addEventListener('click', async e=>{
   const t=e.target.closest('[data-cnocultar]'); if(!t) return; const id=t.dataset.cnocultar;
   if(!confirm('Tirar esta cena do app para todos os alunos?')) return;
@@ -7819,12 +7808,236 @@ setInterval(async ()=>{
     } else toast(body); }catch(err){ toast(body); }
 }, 60000);
 
+/* ==================================================================
+   SINCRONIZAÇÃO ENTRE APARELHOS
+   Cada aparelho guarda a "base": a última versão igual à da nuvem.
+   Quando a nuvem muda, junta as três (base, aparelho, nuvem) e nenhum
+   aparelho apaga o que o outro fez.
+   ================================================================== */
+const sync={ base:null, rev:null, ready:false };
+const jclone=o=>o==null?o:JSON.parse(JSON.stringify(o));
+const tem=(o,k)=>o!=null && Object.prototype.hasOwnProperty.call(o,k);
+const ehObj=x=>x!==null && typeof x==='object' && !Array.isArray(x);
+function igual(a,b){
+  if(a===b) return true;
+  if(a==null || b==null || typeof a!=='object' || typeof b!=='object' || Array.isArray(a)!==Array.isArray(b)) return false;
+  if(Array.isArray(a)) return a.length===b.length && a.every((x,i)=>igual(x,b[i]));
+  const ka=Object.keys(a); return ka.length===Object.keys(b).length && ka.every(k=>tem(b,k) && igual(a[k],b[k]));
+}
+/* o avanço da trilha atual vai para dentro da própria trilha, para nunca misturar objetivos diferentes */
+function syncNorm(s){
+  if(!s) return null; const n=jclone(s), g=n.game||(n.game={}), t=n.track||'_';
+  n.tracks=n.tracks||{}; n.tracks[t]=Object.assign({}, n.tracks[t], { fabDone:n.fabDone||{}, kitDone:g.kitDone||{}, heard:g.heard||{} });
+  delete n.fabDone; delete g.kitDone; delete g.heard; delete g.outbox; delete n.kit; delete n.savedAt; delete n.v; return n;
+}
+function syncDesnorm(n){
+  const T=n.tracks||(n.tracks={}), t=n.track; let x=T[t||'_']||{};
+  if(t && T._){ x=juntaValor(undefined, x, T._, ['tracks',t], {base:false, novo:true}); delete T._; }
+  if(t) T[t]=x;
+  n.fabDone=jclone(x.fabDone||{}); n.game.kitDone=jclone(x.kitDone||{}); n.game.heard=jclone(x.heard||{}); return n;
+}
+const SOMA=/^(game\/(xp|recs|shields|xpDays\/.*)|days\/[^/]+\/(min|ext|rounds|conv|secs\/.*)|tracks\/[^/]+\/fabDone\/.*)$/, DIA=/^\d{4}-\d\d-\d\d$/;
+function juntaValor(b,l,r,path,c){
+  if(igual(l,r) || igual(r,b)) return l;
+  if(igual(l,b)) return r;
+  if(l===undefined || l===null) return r; if(r===undefined || r===null) return l;
+  const p=path.join('/'), k=path[path.length-1], novo=c.novo?l:r;
+  if(p==='phrases') return juntaFrases(b,l,r,c);
+  if(p==='log'){ const m=new Map(); [...r,...l].forEach(e=>m.set(e.t+'|'+e.kind+'|'+e.text,e)); return [...m.values()].sort((x,y)=>x.t-y.t).slice(-800); }
+  if(p==='profile') return (l.at||'')>(r.at||'')?l:(r.at||'')>(l.at||'')?r:novo;
+  if(p==='pos') return (l.t||0)>(r.t||0)?l:r;
+  if(p==='game/certs'){ const m=new Map(); [...l,...r].forEach(x=>m.set(x.lvl,x)); return [...m.values()]; }
+  if(p==='game/cenaHoje' || p==='game/cap'){ if(l.d!==r.d) return l.d>r.d?l:r; if(k==='cenaHoje') return r; }
+  if(k==='pod' && path[0]==='days') return r;
+  if(ehObj(l) && ehObj(r)){
+    const o={}; new Set([...Object.keys(r),...Object.keys(l)]).forEach(q=>{
+      const v=juntaValor(tem(b,q)?b[q]:undefined, tem(l,q)?l[q]:undefined, tem(r,q)?r[q]:undefined, [...path,q], c); if(v!==undefined) o[q]=v; });
+    /* a mesma missão concluída nos dois aparelhos conta os minutos uma vez só */
+    if(c.base && path[0]==='days' && path.length===2 && tem(o,'min')) Object.keys(l.done||{}).forEach(id=>{
+      if(tem(r.done,id) && !tem(b&&b.done,id)) o.min=Math.max(l.min||0, r.min||0, o.min-(c.minutos?c.minutos(id):0)); });
+    return o;
+  }
+  if(typeof l==='number' && typeof r==='number'){
+    if(k==='ttsVel') return novo;
+    if(c.base && SOMA.test(p)){ const s=Math.max(0, l+r-(typeof b==='number'?b:0)); return p==='game/shields'?Math.min(5,s):s; }
+    return Math.max(l,r);
+  }
+  if(typeof l==='boolean' && typeof r==='boolean') return b===undefined ? (l||r) : novo;
+  if(typeof l==='string' && typeof r==='string' && DIA.test(l) && DIA.test(r)) return (k==='desde') === (l<r) ? l : r;
+  return novo;
+}
+function juntaFrases(b,l,r,c){
+  const tx=p=>String(p.text||'').trim().toLowerCase(), por=(A,f)=>{ const m=new Map(); (A||[]).forEach(p=>{ if(!m.has(f(p))) m.set(f(p),p); }); return m; };
+  const bI=por(b,p=>p.id), bT=por(b,tx), lI=por(l,p=>p.id), lT=por(l,tx), usadas=new Set(), out=[], base=p=>bI.get(p.id)||bT.get(tx(p));
+  r.forEach(R=>{
+    const L=lI.get(R.id)||lT.get(tx(R)), B=base(R);
+    if(!L){ if(!(B && igual(R,B))) out.push(R); return; }
+    if(usadas.has(L)) return; usadas.add(L);
+    let v = igual(R,B) ? L : igual(L,B) ? R : (L.due||'')!==(R.due||'') ? ((L.due||'')>(R.due||'')?L:R) : (L.stage||0)!==(R.stage||0) ? ((L.stage||0)>(R.stage||0)?L:R) : c.novo?L:R;
+    if(L.id!==R.id){ c.ids[L.id]=R.id; v=Object.assign({}, v, {id:R.id}); }
+    out.push(v);
+  });
+  const doAparelho=l.filter(L=>{ if(usadas.has(L)) return false; const B=base(L); return !(B && igual(L,B)); });
+  return [...doAparelho, ...out];
+}
+/* base=null: primeira vez neste aparelho; aí só soma, não apaga nada */
+function juntar(base, local, remoto, minutos){
+  const semBase=!base || remoto.v!==2, c={ base:!semBase, novo:(local.savedAt||0)>=(remoto.savedAt||0), ids:{}, minutos };
+  const b=semBase?null:syncNorm(base), l=syncNorm(local), r=syncNorm(remoto), m={};
+  new Set([...Object.keys(r),...Object.keys(l)]).forEach(k=>{ const v=juntaValor(b&&tem(b,k)?b[k]:undefined, l[k], r[k], [k], c); if(v!==undefined) m[k]=v; });
+  Object.values(m.days||{}).forEach(d=>{ if(d && c.ids[d.pod]) d.pod=c.ids[d.pod]; });
+  if(m.pos && m.pos.rv && m.pos.rv.q) m.pos.rv.q=m.pos.rv.q.map(i=>c.ids[i]||i);
+  const f=syncDesnorm(m); f.v=2; f.savedAt=Math.max(local.savedAt||0, remoto.savedAt||0); return {dados:f, ids:c.ids};
+}
+/* ---------------- onde o aluno parou (vai junto com o progresso) ---------------- */
+const meuAparelho=(()=>{ try{ let d=localStorage.getItem('zeu:aparelho'); if(!d){ d=uid(); localStorage.setItem('zeu:aparelho',d); } return d; }catch(e){ return uid(); } })();
+let ultToque=0, posUlt='', posAplicada=0, voltaAte=Date.now()+30000, posCena=null, posProva=null, faltaRender=false;
+['pointerdown','keydown','input'].forEach(ev=>document.addEventListener(ev, e=>{ if(e.isTrusted) ultToque=Date.now(); }, {capture:true, passive:true}));
+const POS_MODOS=['hoje','tri','rev','sit','voc','tra','col'], POS_CAMPOS=['mode','open','triKit','triPat','triOpen','triLvl','kit','fab','fabPid','rv','cn','cnFree','vocCard','conv','mus','idx','placing','place','placeManual','av'];
+function naAvaliacao(){ return state.placing || !state.profile; }
+function posTela(){
+  if(!POS_MODOS.includes(state.mode)) return null;
+  const o={}; POS_CAMPOS.forEach(k=>{ if(state[k] && !(/^(av|place|placeManual)$/.test(k) && !naAvaliacao())) o[k]=state[k]; });
+  const P=state.prova; if(P && P.id && !P.res && P.expira) o.prova={licao:P.licao, id:P.id, i:P.i, resp:P.resp, expira:P.expira, volta:P.volta};
+  try{ return jclone(o); }catch(e){ return null; }
+}
+/* só marca posição nova quando foi o aluno que mexeu neste aparelho */
+function marcarPos(){
+  const o=posTela(); if(!o) return false; const s=JSON.stringify(o);
+  if(s===posUlt) return false; posUlt=s;
+  if(ultToque<=posAplicada) return false;
+  state.pos=Object.assign(o,{ t:Math.max(Date.now(), ((state.pos&&state.pos.t)||0)+1), d:today(), ap:meuAparelho, y:Math.round(scrollY) }); return true;
+}
+function irParaPos(p, abrindo){
+  if(!p || p.d!==today() || !POS_MODOS.includes(p.mode)) return false;
+  if(p.prova && !abrindo) return false;
+  const q=jclone(p); POS_CAMPOS.forEach(k=>{ if(k!=='mode') state[k]=q[k]!==undefined?q[k]:null; }); state.mode=q.mode; state.idx=q.idx||0;
+  if(q.cn && !CENAS.some(c=>c.id===q.cn.id)) posCena=q.cn;
+  if(q.prova){ state.mode='hoje'; state.open=null; if(q.prova.expira>Date.now()+5000) posProva=q.prova; }
+  if(abrindo && state.mode==='hoje' && state.open && dayRec().done[state.open]) state.open=null;
+  zeAutoOpened = !(abrindo && state.mode==='hoje' && !state.open); zeAutoId=null;
+  posAplicada=Date.now(); setModeBtn(state.mode); return true;
+}
+function rolarPos(p){ if(p && p.ap===meuAparelho && p.y) requestAnimationFrame(()=>window.scrollTo({top:p.y})); else window.scrollTo({top:0}); }
+/* a cena criada pela IA só chega depois do login: aí volta para o passo certo */
+function posCenaVolta(){ const q=posCena; if(!q || !CENAS.some(c=>c.id===q.id)) return; posCena=null;
+  if(!state.cn || (state.cn.step===1 && !state.cn.viu)) state.cn=q; }
+async function posProvaVolta(){ const q=posProva; if(!q || !cloud.sb || !cloud.user) return; posProva=null; if(state.prova || q.expira<Date.now()+5000) return;
+  let resp=q.resp||{}; try{ resp=Object.assign({}, resp, JSON.parse(localStorage.getItem('zeu:prova:'+q.id)||'{}')); localStorage.setItem('zeu:prova:'+q.id, JSON.stringify(resp)); }catch(e){}
+  await abrirProva(q.licao); const P=state.prova; if(P && P.id===q.id){ P.i=q.i; P.volta=q.volta; render(); } }
+
+/* não troca a tela enquanto o aluno fala, ouve, digita ou faz prova */
+function ocupado(){
+  if(recog || mediaRec || listenSess || cenaToca || state.prova || (state.av && naAvaliacao()) || state.editing || (window.speechSynthesis && speechSynthesis.speaking)) return true;
+  const a=document.activeElement; if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.value) return true;
+  return [...view.querySelectorAll('input,textarea')].some(x=>!x.readOnly && x.value!==x.defaultValue);
+}
+let posVista=0;
+function pintarSemMarcar(){ faltaRender=false; posAplicada=Date.now(); render(); posUlt=JSON.stringify(posTela()); }
+function abrirOndeParou(){ const p=state.pos; if(!p || !irParaPos(p,true)) return false; posVista=p.t; pintarSemMarcar(); rolarPos(p); posProvaVolta(); return true; }
+function atualizarTela(){
+  const p=state.pos, nova=p && p.ap!==meuAparelho && p.t>posVista, abrindo=Date.now()<voltaAte;
+  if(!nova && !faltaRender) return;
+  if(ocupado()) return;
+  if(nova && (abrindo || Date.now()-ultToque>15000)){ posVista=p.t; if(irParaPos(p, abrindo)){ pintarSemMarcar(); rolarPos(p); posProvaVolta(); return; } }
+  /* a missão que ia abrir já foi concluída no outro aparelho: vai para a próxima */
+  if(abrindo && ultToque<=posAplicada && state.mode==='hoje' && state.open && dayRec().done[state.open]){ state.open=null; zeAutoOpened=false; faltaRender=true; }
+  if(faltaRender) pintarSemMarcar();
+}
+
+/* ---------------- gravar e buscar na nuvem ---------------- */
+function instantaneo(){ marcarPos(); return jclone(snapshot()); }
+function mudou(){ return !sync.base || !igual(syncNorm(sync.base), syncNorm(snapshot())); }
+function aplicarNuvem(d, rev){
+  const L=instantaneo(), vazio=!sync.base && !L.profile && !L.phrases.length && !L.log.length, kit=state.kit, ap=L.game.aprovCache;
+  const M=vazio ? {dados:jclone(d), ids:{}} : juntar(sync.base, L, d, id=>{ const m=MISSIONS.find(x=>x.id===id); return m?mMin(m):0; });
+  const difere=vazio || !igual(syncNorm(L), syncNorm(M.dados));
+  sync.rev=rev; sync.base = d.v===2 ? jclone(d) : null;
+  if(!difere) return false;
+  applySnapshot(M.dados); state.kit=kit;
+  if(state.rv && state.rv.q) state.rv.q=state.rv.q.map(i=>M.ids[i]||i);
+  if(cloud.mes && !igual(ap, state.game.aprovCache)) setTimeout(()=>{ if(!ocupado()) carregarMes(); }, 500);
+  faltaRender=true; gravarLocal(); return true;
+}
+let syncFila=null, syncDeNovo=false;
+function sincronizar(buscar){
+  if(syncFila){ syncDeNovo=true; return syncFila; }
+  syncFila=(async()=>{ try{ let b=buscar; do{ syncDeNovo=false; await sincronizarUma(b); b=false; }while(syncDeNovo && cloud.status!=='erro'); } finally{ syncFila=null; } })();
+  return syncFila;
+}
+async function sincronizarUma(buscar){
+  const sb=cloud.sb, u=cloud.user; if(!sb || !u || KEY!=='zeu:v1:u:'+u.id){ paintAcct(); return; }
+  const meu=()=>cloud.user && cloud.user.id===u.id; let novo=false;
+  try{
+    for(let n=0;n<5;n++){
+      if(buscar || !sync.ready){
+        const r=await sb.from('progresso').select('dados,atualizado_em').eq('aluno_id',u.id).maybeSingle(); if(!meu()) return;
+        if(r.error) throw r.error;
+        if(r.data && r.data.dados && Object.keys(r.data.dados).length){ if(r.data.atualizado_em!==sync.rev || !sync.ready) novo=aplicarNuvem(r.data.dados, r.data.atualizado_em)||novo; }
+        else { sync.rev=r.data?r.data.atualizado_em:null; sync.base=null; }
+        sync.ready=true; buscar=false;
+      }
+      if(cloud.status==='pausado') break;
+      if(!mudou()) break;
+      if(document.visibilityState==='visible'){ cloud.status='sincronizando'; paintAcct(); }
+      const S=instantaneo(), G=state.game, linha={ dados:S, xp:G.xp, patente:rankOf(G.xp).n, nivel:state.profile?state.profile.level:null,
+        horas:Math.round(practiceMin()/6)/10, streak:streak(), frases:state.phrases.length, atualizado_em:new Date().toISOString() };
+      /* só grava se ninguém gravou no meio; se gravou, busca, junta e tenta de novo */
+      const w = sync.rev ? await sb.from('progresso').update(linha).eq('aluno_id',u.id).eq('atualizado_em',sync.rev).select('atualizado_em')
+                         : await sb.from('progresso').insert(Object.assign({aluno_id:u.id},linha)).select('atualizado_em');
+      if(!meu()) return;
+      if(w.error && w.error.code!=='23505') throw w.error;
+      if(w.error || !w.data || !w.data.length){ buscar=true; continue; }
+      sync.rev=w.data[0].atualizado_em; sync.base=S; gravarLocal(); break;
+    }
+    await enviarEventos(sb,u); if(!meu()) return;
+    if(cloud.status!=='pausado') cloud.status='ok'; cloud.last=Date.now(); cloud.err='';
+  }catch(e){ if(!meu()) return; if(cloud.status!=='pausado') cloud.status='erro'; cloud.err=traduzErro(e); }
+  paintAcct(); if(novo || faltaRender) atualizarTela();
+}
+let alunoUlt='', alunoT=0;
+async function enviarEventos(sb,u){
+  const ob=state.game.outbox, nv=state.profile?state.profile.level:null;
+  if(cloud.status!=='pausado' && ob.length){ const lote=ob.slice(0,50), r=await sb.from('eventos').insert(lote.map(e=>Object.assign({aluno_id:u.id},e))); if(!r.error) state.game.outbox=state.game.outbox.filter(e=>!lote.includes(e)); }
+  if(cloud.status!=='pausado' && (alunoUlt!==u.id+nv || Date.now()-alunoT>60000)){ alunoUlt=u.id+nv; alunoT=Date.now(); await sb.from('alunos').update({ nivel:nv, ultimo_acesso:new Date().toISOString() }).eq('id',u.id); }
+}
+async function cloudPush(){ clearTimeout(pushTimer); pushEm=0; gravarLocal(); if(!cloud.sb || !cloud.user){ paintAcct(); return; } await sincronizar(false); if(mudou() && cloud.status==='ok') await sincronizar(false); }
+
+/* olha a nuvem a cada 4 segundos com o app aberto: pede só a hora da última gravação */
+let olhando=false;
+async function olharNuvem(){
+  if(olhando || document.visibilityState!=='visible') return;
+  if(CFG.uid && !cloud.sb && cloud.status==='offline' && navigator.onLine!==false){ olhando=true; try{ await cloudInit(); }finally{ olhando=false; } return; }
+  if(!cloud.sb || !cloud.user || KEY!=='zeu:v1:u:'+cloud.user.id || syncFila) return;
+  olhando=true;
+  try{
+    if(!sync.ready || cloud.status==='erro') await sincronizar(true);
+    else { const r=await cloud.sb.from('progresso').select('atualizado_em').eq('aluno_id',cloud.user.id).maybeSingle();
+      if(!r.error && r.data && r.data.atualizado_em!==sync.rev) await sincronizar(true); }
+    if(sync.ready) rotinaDoDia();
+    atualizarTela();
+  }catch(e){} finally{ olhando=false; }
+}
+setInterval(olharNuvem, 4000);
+/* escudo e sequência só depois de juntar com a nuvem, para não gastar escudo à toa */
+function rotinaDoDia(){ if(state.game.shieldCheck===today()) return; applyShields(); checkStreak(); }
+function voltouAoApp(){ voltaAte=Date.now()+8000; olharNuvem(); }
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') voltouAoApp(); else guardarAoSair(); });
+window.addEventListener('focus', voltouAoApp);
+window.addEventListener('pagehide', guardarAoSair);
+window.addEventListener('online', ()=>{ if(CFG.url && !cloud.sb) cloudInit(); else olharNuvem(); });
+function guardarAoSair(){ marcarPos(); if(state.pos && state.pos.ap===meuAparelho) state.pos.y=Math.round(scrollY); if(cloud.user) cloudPush(); else gravarLocal(); }
+const _renderSync=render;
+render=function(){ _renderSync(); if(marcarPos()) save(); };
+const _guardarRespSync=guardarResp;
+guardarResp=function(){ _guardarRespSync(); if(marcarPos()) save(); };
+
 /* ---------------- início ---------------- */
 (async()=>{
   await load();
   await Promise.race([cenasProntas, new Promise(r=>setTimeout(r,2500))]);
-  applyShields(); checkStreak();
-  setModeBtn(state.mode); render();
+  if(!CFG.uid) rotinaDoDia();
+  if(!abrirOndeParou()){ setModeBtn(state.mode); render(); }
   checkBadges();
   cloudInit();
 })();
