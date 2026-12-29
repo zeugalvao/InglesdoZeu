@@ -1049,7 +1049,7 @@ a.act{text-decoration:none}
 .cn .acts--bare{margin-top:12px}
 .cn__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 6px}
 .cn__card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:#fff;padding:12px}
-.cn__card span{font-size:26px}.cn__card b{font-size:15px}.cn__card small{color:var(--ink-soft);font-weight:700}
+.cn__card span{font-size:26px}.cn__card .cn__tira{font-size:13px;font-weight:800;color:var(--alert-d);padding:8px 0 0}.cn__card b{font-size:15px}.cn__card small{color:var(--ink-soft);font-weight:700}
 .av__bar{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}
 .av__bar span{flex:1;min-width:70px;text-align:center;font-size:12px;font-weight:800;padding:6px;border-radius:10px;background:#F2F2F2;color:var(--ink-soft)}
 .av__bar .on{background:var(--signal);color:#fff}.av__bar .ok{background:var(--green-l);color:var(--green-d)}
@@ -7082,15 +7082,80 @@ const cenasProntas=(async()=>{
 })();
 function cenaNivel(c){ return String(c.nivel).split('-')[0].trim(); }
 function cenaDoDia(){
-  const G=state.game, F=G.cenas||(G.cenas={});
-  const ok=CENAS.filter(c=>lvlIdx(cenaNivel(c))<=Math.max(lvlIdx(curLvl()),1));
+  const G=state.game, F=G.cenas||(G.cenas={}), C=state.cn;
+  const ok=CENAS.filter(c=>c.id===G.cenaProx || (!c.nuvem && lvlIdx(cenaNivel(c))<=Math.max(lvlIdx(curLvl()),1)));
   const hoje=G.cenaHoje && G.cenaHoje.d===today() && CENAS.find(c=>c.id===G.cenaHoje.id);
-  /* cena gravada que o aluno ainda não fez tem preferência */
-  const nova=ok.find(c=>c.audio && !F[c.id]);
-  if(hoje && (F[hoje.id] || hoje.audio || !nova)) return hoje;
+  /* preferência: cena gravada que o aluno ainda não fez; depois, a que o app criou para ele */
+  const nova=ok.find(c=>c.audio && !c.nuvem && !F[c.id]) || ok.find(c=>c.id===G.cenaProx && !F[c.id]);
+  const comecou=C && !C.livre && hoje && C.id===hoje.id && (C.viu || C.step>1);
+  if(hoje && (F[hoje.id] || comecou || hoje.audio || hoje.nuvem || !nova)) return hoje;
   const nao=ok.filter(c=>!F[c.id]), base=nao.length?nao:ok;
   const c=nova || base[dayNum()%base.length]; G.cenaHoje={d:today(), id:c.id}; return c;
 }
+/* ---------- cenas criadas pelo app: a função "gerar-cena" do Supabase escreve e grava a voz ---------- */
+const CENA_MOTIVO={ chave:'falta a chave GEMINI_API_KEY no Supabase, ou ela está errada.', cota:'o Gemini recusou por falta de saldo ou limite de uso. Confira em aistudio.google.com, em Billing.', limite_dia:'o limite de cenas novas de hoje foi atingido.',
+  inativo:'esta conta não está ativa como aluno, por isso não recebe cenas novas.', sem_licao:'as lições do banco não batem com o objetivo desta conta. Confira se rodou todos os arquivos .sql.', login:'a sessão expirou. Saia e entre de novo.', limite_aluno:'esta conta já pediu as cenas novas de hoje.',
+  instalar:'a função gerar-cena ainda não foi instalada no Supabase.', banco:'falta rodar o banco-cenas-ia.sql no Supabase.', ia:'a IA não conseguiu criar a cena desta vez.', erro:'a função gerar-cena deu erro. Veja em Edge Functions → gerar-cena → Logs.' };
+let cenaPedindo=false, cenaIaErro='';
+function cenaGuardar(c){
+  if(!c || cenaProblemas(c).length) return false;
+  c.nuvem=true; const j=CENAS.findIndex(x=>x.id===c.id);
+  if(j>=0){ if(state.cn && state.cn.id===c.id) return true; CENAS[j]=cenaPreparar(c); } else CENAS.push(cenaPreparar(c));
+  return true;
+}
+async function cenasDaNuvem(){
+  if(!cloud.sb || !cloud.user) return;
+  const G=state.game, r=await cloud.sb.from('cenas').select('id,cena').eq('trilha',curTrack()).order('criada_em',{ascending:false}).limit(40);
+  if(r.error){ cenaIaErro=CENA_MOTIVO.banco; return; }
+  (r.data||[]).forEach(x=>cenaGuardar(x.cena));
+  if(G.cenaProx && !CENAS.some(c=>c.id===G.cenaProx)){ const q=await cloud.sb.from('cenas').select('id,cena').eq('id',G.cenaProx).maybeSingle(); if(!q.data || !cenaGuardar(q.data.cena)) G.cenaProx=null; }
+}
+/* lições que guiam a próxima cena: a da vez, as aprovadas mais recentes e as que o aluno já praticou */
+function cenaLicoes(){
+  const T=TRACKS[curTrack()], L=curLvl(), A=[...aprovSet()].reverse().map(x=>x.split('/').pop()), vez=licaoDaVezPat(), kd=KD();
+  const kit=T.kits.map(id=>KITS.find(k=>k.id===id)).find(k=>k && k.lvl===trackLvl(L) && !kd[k.id]);
+  const pratic=[...T.pats.filter(p=>state.fabDone[p]).map(p=>'pat:'+p), ...T.kits.filter(k=>kd[k]).map(k=>'kit:'+k)].reverse();
+  return [...new Set([vez&&'pat:'+vez, ...A.slice(0,4), kit&&'kit:'+kit.id, ...pratic, ...A].filter(x=>/^(pat|kit):/.test(x||'')))].slice(0,30);
+}
+/* deixa a próxima cena pronta enquanto o aluno faz outra coisa */
+async function pedirCena(){
+  const G=state.game, F=G.cenas||{};
+  if(cenaPedindo || !cloud.sb || !cloud.user || !state.profile || !cloud.sb.functions || cenaIaErro===CENA_MOTIVO.banco) return;
+  if(G.cenaProx && !F[G.cenaProx] && CENAS.some(c=>c.id===G.cenaProx)) return;
+  cenaPedindo=true; const uid=cloud.user.id;
+  try{
+    const r=await cloud.sb.functions.invoke('gerar-cena',{ body:{ licoes:cenaLicoes(), feitas:Object.keys(F) } });
+    if(!cloud.user || cloud.user.id!==uid) return;
+    const x=r.data;
+    if(r.error || !x){ const st=r.error && r.error.context && r.error.context.status; cenaIaErro=CENA_MOTIVO[st===404||!st?'instalar':'erro']; }
+    else if(x.ok && cenaGuardar(x.cena)){ state.game.cenaProx=x.cena.id; cenaIaErro=''; save(); const C=state.cn; if(!cenaToca && !listenSess && !(C && (C.viu||C.step>1)) && (state.open==='cena' || (state.mode==='hoje' && !state.open))) render(); }
+    else cenaIaErro=CENA_MOTIVO[x.motivo]||'';
+  }catch(e){ cenaIaErro=CENA_MOTIVO.erro; } finally{ cenaPedindo=false; }
+}
+/* voz guardada na nuvem: descomprime (IMA ADPCM) para um WAV comum */
+function cenaDescomprime(buf){
+  const b=new Uint8Array(buf), V=new DataView(buf); if(b[0]!==90||b[1]!==65||b[2]!==68||b[3]!==49) throw new Error('áudio inválido');
+  const P=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767], A=[-1,-1,-1,-1,2,4,6,8];
+  const n=V.getUint32(4,true), o=new ArrayBuffer(44+n*2), W=new DataView(o), S=(p,t)=>[...t].forEach((c,k)=>W.setUint8(p+k,c.charCodeAt(0)));
+  S(0,'RIFF'); W.setUint32(4,36+n*2,true); S(8,'WAVEfmt '); W.setUint32(16,16,true); W.setUint16(20,1,true); W.setUint16(22,1,true); W.setUint32(24,24000,true); W.setUint32(28,48000,true); W.setUint16(32,2,true); W.setUint16(34,16,true); S(36,'data'); W.setUint32(40,n*2,true);
+  let v=0, i=0; const O=new Int16Array(o,44,n);
+  for(let k=0;k<n;k++){ const c=(b[8+(k>>1)]>>(k&1?4:0))&15, p=P[i]; let s=p>>3; if(c&4) s+=p; if(c&2) s+=p>>1; if(c&1) s+=p>>2;
+    v=Math.max(-32768,Math.min(32767,c&8?v-s:v+s)); i=Math.max(0,Math.min(88,i+A[c&7])); O[k]=v; }
+  return new Blob([o],{type:'audio/wav'});
+}
+async function cenaBaixar(audio){
+  if(!audio.startsWith('nuvem:')){ const r=await fetch(audio); if(!r.ok) throw 0; return r.blob(); }
+  const r=await cloud.sb.storage.from('cenas').download(audio.slice(6)); if(r.error) throw r.error;
+  return cenaDescomprime(await r.data.arrayBuffer());
+}
+const _carregarMesCena=carregarMes;
+carregarMes=async function(){ await _carregarMesCena(); await cenasDaNuvem(); render(); pedirCena(); };
+document.addEventListener('click', async e=>{
+  const t=e.target.closest('[data-cnocultar]'); if(!t) return; const id=t.dataset.cnocultar;
+  if(!confirm('Tirar esta cena do app para todos os alunos?')) return;
+  const r=await cloud.sb.rpc('ocultar_cena',{p_id:id}); if(r.error){ toast(traduzErro(r.error)); return; }
+  const j=CENAS.findIndex(c=>c.id===id); if(j>=0) CENAS.splice(j,1); if(state.game.cenaProx===id) state.game.cenaProx=null; toast('Cena retirada'); render();
+});
 function velVoz(){ return (state.game && state.game.ttsVel) || 1; }
 
 /* ---------- palco: ilustração animada, desenhada a partir do tempo do áudio ---------- */
@@ -7167,7 +7232,7 @@ function cenaCarregar(c){
   if(cenaSom.id===c.id) return cenaSom.carga;
   if(cenaSom.el) cenaSom.el.pause(); if(cenaSom.url) URL.revokeObjectURL(cenaSom.url);
   const el=cenaSom.el||(cenaSom.el=new Audio()); el.preservesPitch=true; el.removeAttribute('src'); cenaSom.url=''; cenaSom.id=c.id;
-  return cenaSom.carga=!c.audio ? Promise.resolve(false) : fetch(c.audio).then(r=>{ if(!r.ok) throw 0; return r.blob(); })
+  return cenaSom.carga=!c.audio ? Promise.resolve(false) : cenaBaixar(c.audio)
     .then(b=>{ if(cenaSom.id!==c.id) return false; cenaSom.url=URL.createObjectURL(b); el.src=cenaSom.url; return true; })
     .catch(()=>{ if(cenaSom.id===c.id) cenaSom.id=null; return false; });
 }
@@ -7287,7 +7352,7 @@ function cenaBody(){
 function cenaConcluir(){
   const C=state.cn, c=cenaAtual(), G=state.game, F=G.cenas||(G.cenas={}), jaHoje=F[c.id]===today();
   C.step=5; F[c.id]=today();
-  c.frases_salvar.forEach(f=>cenaSalvarFrase(c,f));
+  c.frases_salvar.forEach(f=>cenaSalvarFrase(c,f)); pedirCena();
   if(!jaHoje) gain(15,'cena concluída');
   if(c.id===cenaDoDia().id && missionsToday().some(m=>m.id==='cena')) markDone('cena', true);
   save(); if(typeof renderStats==='function') renderStats(); cenaTela();
@@ -7324,7 +7389,7 @@ function cenaAvancarRp(){ const C=state.cn, c=cenaAtual(); pararCena();
   render(); cenaOutroFala(); }
 document.addEventListener('click', e=>{
   const t=e.target.closest('[data-cnkeep],[data-cnplay],[data-cnq],[data-cnstep],[data-cnline],[data-cnnext],[data-cndica],[data-cnfalei],[data-cnrepete],[data-cnpapel],[data-cnopen],[data-cnlista],[data-cnfechar]'); if(!t) return;
-  const d=t.dataset;
+  const d=t.dataset; if(e.target.closest('[data-cnocultar]')) return;
   if(d.cnopen){ const c=CENAS.find(x=>x.id===d.cnopen); pararCena(); cenaInit(c); state.cn.livre=true; state.cnFree=true; state.mode='sit'; setModeBtn('sit'); render(); window.scrollTo({top:0}); return; }
   if(d.cnlista){ pararCena(); state.cnFree=false; state.cn=null; state.open=null; state.kit=null; state.mode='sit'; setModeBtn('sit'); render(); window.scrollTo({top:0}); return; }
   if(d.cnfechar){ pararCena(); state.cnFree=false; state.cn=null; render(); return; }
@@ -7565,7 +7630,7 @@ function kitsListaHTML(){
   const q=state.sitQ||'', base = state.tag==='todos' ? KITS : KITS.filter(k=>k.tag===state.tag);
   const list=base.filter(k=>kitBate(k,q));
   const cenas=CENAS.filter(c=>!q || nrm([c.titulo,c.situacao,...c.falas.flatMap(f=>[f.texto,f.traducao])].join(' ')).includes(nrm(q)));
-  return `${cenasErro && cloud.prof?`<p class="cn__erro">Aviso do professor: ${esc(cenasErro)}</p>`:''}${cenas.length?`<p class="block__l" style="margin-top:6px">🎬 Cenas curtas da vida real</p><div class="cn__grid">${cenas.map(c=>`<button class="cn__card" data-cnopen="${c.id}"><span>${esc(c.icone)}</span><b>${esc(c.titulo)}</b><small>${esc(c.nivel)}${(state.game.cenas||{})[c.id]?' · ✓ feita':''}</small></button>`).join('')}</div>`:''}
+  return `${cenaIaErro && cloud.prof?`<p class="cn__erro">Cenas criadas pelo app: ${esc(cenaIaErro)}</p>`:''}${cenasErro && cloud.prof?`<p class="cn__erro">Aviso do professor: ${esc(cenasErro)}</p>`:''}${cenas.length?`<p class="block__l" style="margin-top:6px">🎬 Cenas curtas da vida real</p><div class="cn__grid">${cenas.map(c=>`<button class="cn__card" data-cnopen="${esc(c.id)}"><span>${esc(c.icone)}</span><b>${esc(c.titulo)}</b><small>${esc(c.nivel)}${(state.game.cenas||{})[c.id]?' · ✓ feita':''}${c.nuvem?' · ✨ nova do app':''}</small>${c.nuvem && cloud.prof?`<span class="cn__tira" role="button" tabindex="0" data-cnocultar="${esc(c.id)}">🗑 tirar do app</span>`:''}</button>`).join('')}</div>`:''}
     <p class="block__l" style="margin-top:14px">💬 Kits de frases${q?` · ${list.length} encontrado${list.length===1?'':'s'}`:''}</p>
     ${list.length?`<div class="list">${list.map(k=>`<article class="card">
       <p class="card__source">${esc(k.tag)} · ${esc(k.lvl||'')}</p>

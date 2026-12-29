@@ -1,5 +1,5 @@
 /* Inglês do Zeu — service worker: abre rápido e funciona sem internet */
-const CACHE = 'zeu-app-v9';
+const CACHE = 'zeu-app-v10';
 const V = '?v=3';
 const SHELL = ['./', './index.html', './manifest.webmanifest'+V,
   './icons/icon-192.png'+V, './icons/icon-512.png'+V, './icons/icon-maskable-512.png'+V, './icons/apple-touch-icon.png'+V, './icons/favicon-32.png'+V];
